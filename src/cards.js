@@ -24,6 +24,7 @@ export const OTHER = new Set([
   'noodles', 'sweetcorn', 'nori', 'bean sprouts', 'chashu pork', 'shirataki noodles', 'green beans or mangetout', 'pork belly',
   'sugar or honey', 'leafy greens', 'Thai aubergines', 'bamboo shoots', 'lime zest', 'lime', 'palm sugar', 'fried shallots', 'prawns', 'prawn shells', 'rice noodles',
   'tofu puffs', 'peanuts or peanut butter', 'beef bones', 'stewing beef', 'raw steak', 'lamb', 'prunes', 'almonds',
+  'vermicelli or rice', 'lentils', 'celery', 'boiled egg', 'plantain', 'corn tortilla', 'bread', 'pumpkin seeds', 'Mexican chocolate', 'tomatillo', 'banana leaf', 'pickled red onion', 'corn tortillas', 'honey wine or red wine',
   'pork mince', 'pork', 'tofu', 'cornflour', 'leftover marinade', 'desiccated coconut', 'candlenuts',
   'whole black urad dal', 'soaked chana dal',
 ])
@@ -351,4 +352,34 @@ export const CARDS = [
     ['Add', 'prunes, ?honey', 'near the end'],
     ['Finish', 'almonds, ?sesame seeds, ?fresh coriander', 'toast the almonds and seeds'],
   ], { country: 'Morocco' }),
+  card('harira', 'Harira', 'meat', [
+    ['Brown', 'lamb'],
+    ['Simmer', 'onion, tomato, tomato paste, chickpeas, lentils, celery, parsley, fresh coriander, ground ginger, turmeric, black pepper, ?cinnamon, ?cumin powder, ?smen, ?stock', '1 to 2½ hours'],
+    ['Thicken', 'vermicelli or rice, ?flour', 'flour mixed with water'],
+    ['Serve', '?lemon'],
+  ], { sub: 'Tomato, lentil and chickpea soup', country: 'Morocco', note: 'Smen is aged salted butter.' }),
+  card('doro-wat', 'Doro wat', 'meat', [
+    ['Soften', 'onion, garlic, ginger, niter kibbeh', 'very slowly; this makes the sauce'],
+    ['Spice', 'berbere, ?tomato, ?tomato paste, ?cardamom powder, ?black pepper, ?fenugreek powder'],
+    ['Simmer', 'chicken, ?lemon, ?stock, ?honey wine or red wine', '1 to 2 hours'],
+    ['Finish', 'boiled eggs', 'prick them so they take up the sauce'],
+  ], { sub: 'Chicken and egg stew', country: 'Ethiopia', note: 'Niter kibbeh is spiced clarified butter; ghee will do.' }),
+  card('misir-wat', 'Misir wat', 'veg', [
+    ['Soften', 'onion, niter kibbeh, garlic, ?ginger', 'until the onion is golden'],
+    ['Spice', 'berbere, tomato, ?tomato paste'],
+    ['Simmer', 'red lentils, ?stock', '30 to 50 minutes'],
+    ['Finish', '?berbere, ?niter kibbeh', 'a little more of each'],
+  ], { sub: 'Spiced red lentils', country: 'Ethiopia', note: 'Berbere is a hot chilli blend with fenugreek and cardamom.' }),
+  card('mole-poblano', 'Mole poblano', 'any', [
+    ['Toast, then soak', 'ancho chillies, mulato chillies, pasilla chillies, ?guajillo chillies'],
+    ['Toast', 'sesame seeds, cinnamon stick, cloves, black peppercorns, coriander seeds, anise seeds, ?allspice, ?thyme, ?bay leaf'],
+    ['Fry', 'almonds, raisins, plantain, corn tortilla, bread, ?peanuts, ?pumpkin seeds'],
+    ['Blend in', 'onion, garlic, tomato, ?tomatillo', 'char or fry these first'],
+    ['Simmer', 'Mexican chocolate, ?stock, ?sugar', 'serve over chicken'],
+  ], { country: 'Mexico' }),
+  card('cochinita-pibil', 'Cochinita pibil', 'meat', [
+    ['Marinade', 'pork, achiote paste, orange and lime juice, Mexican oregano, ?garlic, ?cumin seeds, ?allspice, ?black peppercorns, ?vinegar', '4 hours to overnight'],
+    ['Wrap and bake', '?banana leaf, ?bay leaf', '2½ to 4 hours, then shred'],
+    ['Serve', 'corn tortillas, pickled red onion, lime, ?fresh coriander'],
+  ], { sub: 'Slow-cooked achiote pork', country: 'Mexico', note: 'Orange and lime stand in for bitter orange.' }),
 ]
