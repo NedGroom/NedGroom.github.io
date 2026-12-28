@@ -16,7 +16,7 @@ export function back(card) {
     <section><h4>${name}${note ? ` <span>${note}</span>` : ''}</h4>
     <ul>${spices.map(item(false)).join('')}${optional.map(item(true)).join('')}</ul></section>`).join('')
   const lines = card.stages.reduce((n, s) => n + 1.4 + (s[1].length + (s[2]?.length ?? 0)) / 1.7, card.note ? 2 : 0)
-  return `<div class="face back k-${card.kind}${lines > 13.4 ? ' dense' : ''}">
+  return `<div class="face back k-${card.kind}${lines > 12.9 ? ' dense' : ''}">
     <h3>${card.name}</h3>
     <div class="stages">${stages}</div>
     ${card.note ? `<p class="note">${card.note}</p>` : ''}
