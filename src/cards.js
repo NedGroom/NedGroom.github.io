@@ -15,7 +15,7 @@ export const OTHER = new Set([
   'onion', 'fried onions', 'small onions', 'shallots', 'ginger', 'garlic', 'ginger and garlic',
   'tomato', 'peppers', 'peas', 'spinach', 'potato', 'cauliflower', 'roasted aubergine', 'mixed vegetables',
   'yogurt', 'cream', 'butter', 'ghee', 'ghee or mustard oil', 'coconut oil',
-  'coconut', 'coconut milk', 'coconut pieces', 'cashews', 'cashews or almonds', 'peanuts', 'raisins',
+  'coconut', 'coconut milk', 'coconut or coconut milk', 'coconut pieces', 'cashews', 'cashews or almonds', 'peanuts', 'raisins',
   'lemon', 'vinegar', 'tamarind', 'kokum or tamarind', 'kokum or lemon', 'kudampuli',
   'sugar', 'jaggery', 'tea bag', 'kewra water',
   'chickpeas', 'kidney beans', 'toor dal', 'toor or moong dal', 'moong dal', 'red lentils',
@@ -32,35 +32,37 @@ const card = (id, name, kind, stages, extra) => ({
 
 export const CARDS = [
   card('butter-chicken', 'Butter chicken', 'meat', [
-    ['Marinade', 'yogurt, lemon, ginger and garlic, Kashmiri chilli powder, garam masala, ?cumin powder'],
+    ['Marinade', 'yogurt, lemon, ginger and garlic, Kashmiri chilli powder, garam masala, ?turmeric, ?cumin powder'],
     ['Whole spices', '?green cardamom, ?cloves, ?cinnamon stick, ?bay leaf'],
-    ['Sauce', 'butter, ?onion, ginger and garlic, Kashmiri chilli powder, tomato'],
+    ['Sauce', 'butter, ?onion, ginger and garlic, Kashmiri chilli powder, ?cumin powder, tomato'],
     ['Finish', 'cream, garam masala, ?kasuri methi'],
   ], { sub: 'Murgh makhani' }),
   card('tikka-masala', 'Chicken tikka masala', 'meat', [
-    ['Marinade', 'yogurt, lemon, ginger and garlic, garam masala, paprika, turmeric, ?cumin powder, ?coriander powder'],
+    ['Marinade', 'yogurt, lemon, ginger and garlic, garam masala, cumin powder, coriander powder, paprika, turmeric'],
     ['Whole spices', '?cumin seeds, ?green cardamom, ?bay leaf'],
-    ['Sauce', 'onion, ginger and garlic, cumin powder, coriander powder, turmeric, paprika, garam masala, tomato'],
+    ['Sauce', 'butter, onion, ginger and garlic, paprika, cumin powder, coriander powder, ?turmeric, garam masala, tomato'],
     ['Finish', 'cream, ?kasuri methi'],
   ]),
   card('korma', 'Korma', 'any', [
-    ['Whole spices', 'green cardamom, cloves, cinnamon stick, bay leaf, ?black peppercorns'],
-    ['Sauce', 'ginger and garlic, coriander powder, ?Kashmiri chilli powder, ?garam masala, yogurt, fried onions, cashews or almonds'],
+    ['Fry first', 'onion', 'until brown, then blend with the yogurt'],
+    ['Whole spices', 'green cardamom, cloves, cinnamon stick, bay leaf, ?black cardamom, ?black peppercorns'],
+    ['Sauce', 'ginger and garlic, coriander powder, Kashmiri chilli powder, ?turmeric, ?garam masala, yogurt, ?cashews or almonds'],
     ['Finish', 'mace, nutmeg, ?cardamom powder, ?saffron, ?kewra water'],
   ]),
   card('rogan-josh', 'Rogan josh', 'meat', [
-    ['Whole spices', 'black cardamom, green cardamom, cloves, cinnamon stick, bay leaf, asafoetida'],
-    ['Sauce', 'Kashmiri chilli powder, yogurt, fennel powder, dry ginger powder'],
+    ['Whole spices', 'black cardamom, green cardamom, cloves, cinnamon stick, ?bay leaf'],
+    ['Sauce', 'Kashmiri chilli powder, fennel powder, dry ginger powder, asafoetida, yogurt'],
     ['Finish', '?garam masala'],
   ], { sub: 'Kashmiri style', note: 'Restaurant versions add onion and tomato, with coriander and cumin powder.' }),
   card('vindaloo', 'Vindaloo', 'any', [
-    ['Paste', 'dried Kashmiri chillies, cumin seeds, black peppercorns, cloves, cinnamon, turmeric, ?coriander seeds, ?green cardamom, ?mustard seeds, ginger and garlic, vinegar', 'also the marinade'],
-    ['Sauce', 'onion, sugar'],
+    ['Paste', 'dried Kashmiri chillies, cumin seeds, black peppercorns, cloves, cinnamon, turmeric, ?coriander seeds, ?green cardamom, ?mustard seeds, ginger and garlic, vinegar, ?tamarind', 'also the marinade'],
+    ['Sauce', 'onion, ?tomato'],
+    ['Finish', 'sugar'],
   ], { sub: 'Goan style' }),
   card('madras', 'Madras', 'any', [
-    ['Whole spices', 'mustard seeds, curry leaves, ?cumin seeds, ?dried red chillies'],
-    ['Sauce', 'onion, ginger and garlic, turmeric, coriander powder, cumin powder, hot chilli powder, ?fenugreek powder, tomato'],
-    ['Finish', 'tamarind, ?coconut, ?garam masala'],
+    ['Whole spices', 'mustard seeds, ?dried red chillies, ?cumin seeds, curry leaves'],
+    ['Sauce', 'onion, ginger and garlic, turmeric, coriander powder, cumin powder, hot chilli powder, ?fenugreek powder, ?garam masala, tomato'],
+    ['Simmer', 'tamarind, ?coconut milk'],
   ]),
   card('jalfrezi', 'Jalfrezi', 'any', [
     ['Stir-fry', 'onion, peppers, fresh green chillies', 'set aside, add back at the end'],
@@ -73,14 +75,15 @@ export const CARDS = [
     ['Finish', 'fried onions, garam masala'],
   ]),
   card('bhuna', 'Bhuna', 'any', [
-    ['Whole spices', 'cinnamon stick, bay leaf, ?green cardamom, ?cloves, ?cumin seeds'],
-    ['Sauce', 'onion, ginger and garlic, coriander powder, cumin powder, ?turmeric, chilli powder, garam masala, tomato, ?yogurt'],
-    ['Finish', '?kasuri methi'],
+    ['Whole spices', 'cinnamon stick, bay leaf, green cardamom, cloves, ?black peppercorns, ?cumin seeds'],
+    ['Sauce', 'onion, ginger and garlic, coriander powder, cumin powder, turmeric, chilli powder, ?yogurt, tomato'],
+    ['Finish', 'garam masala, ?kasuri methi'],
   ]),
   card('kadai-chicken', 'Kadai chicken', 'meat', [
+    ['Stir-fry', 'onion, peppers', 'set aside, add back at the end'],
     ['Kadai masala', 'coriander seeds, cumin seeds, black peppercorns, dried red chillies, ?fennel seeds', 'dry-roast, coarsely crush'],
-    ['Sauce', 'onion, ginger and garlic, turmeric, Kashmiri chilli powder, tomato'],
-    ['Finish', 'peppers, kasuri methi, ?garam masala, ?cream'],
+    ['Sauce', 'onion, ginger and garlic, turmeric, Kashmiri chilli powder, ?coriander powder, tomato'],
+    ['Finish', 'kasuri methi, ?garam masala, ?cream'],
   ]),
   card('chettinad', 'Chicken Chettinad', 'meat', [
     ['Paste', 'coriander seeds, cumin seeds, fennel seeds, black peppercorns, dried red chillies, cloves, cinnamon, green cardamom, star anise, ?poppy seeds, ?stone flower, coconut', 'dry-roast, then grind'],
@@ -94,13 +97,13 @@ export const CARDS = [
     ['Finish', '?garam masala'],
   ], { note: 'Traditionally smoked at the end with a hot coal and ghee (dhungar).' }),
   card('keema-matar', 'Keema matar', 'meat', [
-    ['Whole spices', 'cumin seeds, bay leaf, ?green cardamom, ?cinnamon stick'],
+    ['Whole spices', 'cumin seeds, bay leaf, ?green cardamom, ?cloves, ?cinnamon stick'],
     ['Sauce', 'onion, ginger and garlic, turmeric, coriander powder, cumin powder, Kashmiri chilli powder, tomato, ?yogurt'],
     ['Finish', 'peas, garam masala'],
   ]),
   card('goan-fish', 'Goan fish curry', 'fish', [
-    ['Paste', 'dried Kashmiri chillies, coriander seeds, cumin seeds, ?black peppercorns, turmeric, ginger and garlic, coconut'],
-    ['Sauce', 'onion, ?tomato, ?coconut milk, kokum or tamarind'],
+    ['Paste', 'dried Kashmiri chillies, coriander seeds, cumin seeds, ?black peppercorns, turmeric, ginger and garlic, kokum or tamarind'],
+    ['Sauce', '?mustard seeds, onion, ?tomato, coconut or coconut milk'],
   ]),
   card('kerala-fish', 'Kerala fish curry', 'fish', [
     ['Whole spices', 'coconut oil, mustard seeds, fenugreek seeds, curry leaves'],
@@ -109,7 +112,7 @@ export const CARDS = [
   card('palak-paneer', 'Palak paneer', 'veg', [
     ['Whole spices', 'cumin seeds, ?bay leaf'],
     ['Sauce', 'onion, ginger and garlic, turmeric, ?coriander powder, Kashmiri chilli powder, ?tomato, spinach'],
-    ['Finish', 'cream, garam masala, ?kasuri methi'],
+    ['Finish', 'garam masala, cream, ?kasuri methi'],
   ]),
   card('matar-paneer', 'Matar paneer', 'veg', [
     ['Whole spices', 'cumin seeds, ?bay leaf'],
@@ -140,8 +143,8 @@ export const CARDS = [
   ], { note: 'Char the aubergine over a flame, then mash it. The smoke is the main flavour.' }),
 
   card('tadka-dal', 'Tadka dal', 'dal', [
-    ['Boil', 'toor dal, turmeric'],
-    ['Tadka', 'ghee, cumin seeds, ?mustard seeds, dried red chillies, ?curry leaves, asafoetida, garlic, onion, tomato, Kashmiri chilli powder'],
+    ['Boil', 'toor dal, turmeric, tomato'],
+    ['Tadka', 'ghee, cumin seeds, ?mustard seeds, dried red chillies, ?curry leaves, asafoetida, ginger and garlic, onion, Kashmiri chilli powder'],
   ], { sub: 'Toor dal' }),
   card('dal-fry', 'Dal fry', 'dal', [
     ['Boil', 'toor dal, turmeric'],
@@ -152,8 +155,8 @@ export const CARDS = [
   card('dal-makhani', 'Dal makhani', 'dal', [
     ['Boil', 'whole black urad dal, kidney beans'],
     ['Whole spices', '?cumin seeds, ?bay leaf, ?green cardamom'],
-    ['Sauce', 'butter, onion, ginger and garlic, Kashmiri chilli powder, ?coriander powder, garam masala, tomato'],
-    ['Finish', 'cream, ?kasuri methi'],
+    ['Sauce', 'butter, onion, ginger and garlic, tomato, Kashmiri chilli powder, ?coriander powder, garam masala'],
+    ['Finish', 'butter, cream, ?kasuri methi'],
   ]),
   card('chana-dal', 'Chana dal', 'dal', [
     ['Boil', 'soaked chana dal, turmeric'],
