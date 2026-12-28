@@ -19,6 +19,7 @@ export const OTHER = new Set([
   'lemon', 'vinegar', 'tamarind', 'kokum or tamarind', 'kokum or lemon', 'kudampuli',
   'sugar', 'jaggery', 'tea bag', 'kewra water',
   'chickpeas', 'kidney beans', 'toor dal', 'toor or moong dal', 'moong dal', 'red lentils',
+  'beef', 'chicken', 'fish cakes', 'boiled eggs', 'egg strips', 'cheese', 'sweet potato', 'sweet potato noodles', 'red pepper',
   'pork mince', 'pork', 'tofu', 'cornflour', 'leftover marinade', 'desiccated coconut', 'candlenuts', 'fish sauce',
   'whole black urad dal', 'soaked chana dal',
 ])
@@ -215,4 +216,28 @@ export const CARDS = [
     ['Spice paste', 'dried red chillies, shallots, garlic, ginger, galangal, lemongrass, ?turmeric, ?coriander seeds, ?cumin seeds, ?fennel seeds, ?candlenuts', 'grind, then fry until dark'],
     ['Simmer', 'lemongrass, lime leaves, ?cinnamon stick, ?star anise, ?cloves, ?green cardamom, coconut milk, ?tamarind, sugar, ?desiccated coconut'],
   ], { country: 'Indonesia', note: 'Finish uncovered until almost dry, so the beef browns in the coconut oil.' }),
+  card('bulgogi', 'Bulgogi', 'meat', [
+    ['Marinade', 'soy sauce, sugar, pear, garlic, spring onion, sesame oil, black pepper, ?ginger, ?rice wine, ?honey, ?sesame seeds', '30 minutes to overnight'],
+    ['Grill or fry', 'beef, ?onion, ?carrot', 'very hot, in batches'],
+  ], { country: 'Korea', note: 'Slice the beef paper-thin; it is easier half frozen. The pear tenderises it.' }),
+  card('jeyuk-bokkeum', 'Jeyuk bokkeum', 'meat', [
+    ['Marinade', 'gochujang, gochugaru, soy sauce, sugar, garlic, ginger, ?rice wine, ?sesame oil, ?black pepper'],
+    ['Stir-fry', 'pork, onion, spring onion', 'until the edges caramelise'],
+    ['Finish', 'sesame seeds'],
+  ], { sub: 'Spicy stir-fried pork', country: 'Korea' }),
+  card('dakgalbi', 'Dakgalbi', 'meat', [
+    ['Marinade', 'gochugaru, ?gochujang, soy sauce, sugar, garlic, ginger, ?rice wine, ?curry powder, ?sesame oil, ?black pepper', 'for the chicken only'],
+    ['Stir-fry', 'chicken, sweet potato, cabbage, rice cakes, ?onion, ?carrot'],
+    ['Finish', 'perilla leaves, ?spring onion, ?cheese'],
+  ], { sub: 'Spicy stir-fried chicken', country: 'Korea' }),
+  card('tteokbokki', 'Tteokbokki', 'fish', [
+    ['Sauce', 'anchovy stock, gochujang, gochugaru, sugar, ?soy sauce'],
+    ['Simmer', 'rice cakes, ?cabbage', 'until soft and glossy'],
+    ['Finish', 'spring onion, ?fish cakes, ?boiled eggs, ?sesame seeds'],
+  ], { sub: 'Spicy rice cakes', country: 'Korea' }),
+  card('japchae', 'Japchae', 'meat', [
+    ['Marinade', 'beef, soy sauce, sugar, garlic, black pepper, ?sesame oil'],
+    ['Fry in turn', 'onion, mushrooms, carrot, ?red pepper, spinach, spring onion, beef', 'each into one big bowl'],
+    ['Toss', 'sweet potato noodles, soy sauce, sugar, garlic, sesame oil, black pepper, sesame seeds, ?egg strips'],
+  ], { sub: 'Sweet potato noodles', country: 'Korea', note: 'Spinach can be blanched instead of fried.' }),
 ]

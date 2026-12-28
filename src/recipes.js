@@ -38,4 +38,9 @@ export const RECIPES = {
   'mapo-tofu': [["Omnivore's Cookbook", 'https://omnivorescookbook.com/authentic-mapo-tofu/'], ['Adam Liaw', S + 'the-cook-up-with-adam-liaw/recipe/mapo-tofu/jxmfbgvp3'], ['RecipeTin Eats', R + 'mapo-tofu/']],
   'kimchi-jjigae': [['Maangchi', 'https://www.maangchi.com/recipe/kimchi-jjigae'], ['Kimchimari', 'https://kimchimari.com/kimchi-jjigae/'], ['MasterClass', 'https://www.masterclass.com/articles/kimchi-jjigae-recipe']],
   'rendang': [['RecipeTin Eats', R + 'beef-rendang/'], ['No Recipes', 'https://norecipes.com/beef-rendang-recipe/'], ['SBS', S + 'recipe/beef-rendang-curry-rendang-daging/swkw51ztj']],
+  'bulgogi': [['Korean Bapsang', 'https://www.koreanbapsang.com/bulgogi-korean-bbq-beef/'], ['Maangchi', 'https://www.maangchi.com/recipe/bulgogi'], ['Kimchimari', 'https://kimchimari.com/bulgogi-korean-beef-bbq/']],
+  'jeyuk-bokkeum': [['Saveur', 'https://www.saveur.com/korean-pork-belly-stir-fry-recipe'], ['Beyond Kimchee', 'https://www.beyondkimchee.com/spicy-korean-pork'], ['Maangchi', 'https://www.maangchi.com/recipe/dwaejigogi-bokkeum']],
+  'dakgalbi': [['Korean Bapsang', 'https://koreanbapsang.com/dak-galbi/'], ['My Korean Kitchen', 'https://mykoreankitchen.com/dak-galbi/'], ['Maangchi', 'https://www.maangchi.com/recipe/dakgalbi']],
+  'tteokbokki': [['Maangchi', 'https://www.maangchi.com/recipe/tteokbokki'], ['Beyond Kimchee', 'https://www.beyondkimchee.com/spicy-korean-rice-cakes/'], ['Tasting Table', 'https://www.tastingtable.com/1020400/spicy-tteokbokki-recipe/']],
+  'japchae': [['Maangchi', 'https://maangchi.com/recipe/japchae'], ['RecipeTin Eats', R + 'japchae'], ["Omnivore's Cookbook", 'https://omnivorescookbook.com/japchae/']],
 }

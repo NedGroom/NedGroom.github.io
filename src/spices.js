@@ -21,6 +21,8 @@ export const SPICES = {
   'mace': ['#c9722b', 'thread'],
   'nutmeg': ['#8b5e3c', 'powder'],
   'five-spice': ['#8a4f24', 'powder'],
+  'curry powder': ['#d19a2a', 'powder'],
+  'black pepper': ['#4a423d', 'powder'],
   'gochugaru': ['#c93a22', 'powder'],
   'chilli flakes': ['#b5301c', 'powder'],
   'Sichuan peppercorns': ['#a3423a', 'ball'],
@@ -75,6 +77,14 @@ export const PANTRY = {
   'lemongrass': ['#c3cd8a', 'stick'],
   'lime leaves': ['#3f7d3f', 'leaf'],
   'spring onion': ['#74ad4c', 'chunk'],
+  'rice wine': ['#e6d6a4', 'sauce'],
+  'sesame seeds': ['#ecdfba', 'seed'],
+  'pear': ['#e6e0a0', 'chunk'],
+  'rice cakes': ['#f6f1e4', 'stick'],
+  'cabbage': ['#cfe0a0', 'leaf'],
+  'carrot': ['#e8873a', 'chunk'],
+  'mushrooms': ['#a98463', 'chunk'],
+  'perilla leaves': ['#5a8a46', 'leaf'],
   'tofu': ['#f3ecd8', 'chunk'],
 }
 
