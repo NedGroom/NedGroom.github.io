@@ -1,4 +1,5 @@
 import './site.css'
+import './menu.js'
 import './cards.css'
 import { CARDS, KINDS } from './cards.js'
 import { installSpices, spicesOf } from './spices.js'

@@ -11,9 +11,15 @@ const pages = {
   involved: 'get-involved/index.html',
 }
 
+// An entry with a third item gets a dropdown. Add new projects to that list and
+// to projects/index.html.
 const menu = [
   ['/', 'Vision'],
-  ['/projects/', 'Projects'],
+  ['/projects/', 'Projects', [
+    ['/projects/', 'All projects'],
+    ['https://nedgroom.github.io/larder-ledger/', 'Larder Ledger'],
+    ['/projects/cheffing-flashcards/', 'Cheffing flashcards'],
+  ]],
   ['/inspirations/', 'Inspirations'],
   ['/about/', 'About'],
   ['/get-involved/', 'Get involved'],
@@ -26,12 +32,13 @@ const header = {
     order: 'pre',
     handler(html, { path }) {
       const here = path.replace(/index\.html$/, '')
+      const link = ([href, label]) =>
+        `<a href="${href}"${href === here ? ' aria-current="page"' : ''}>${label}</a>`
       const links = menu
-        .map(([href, label]) => {
-          const current =
-            href === here ? ' aria-current="page"'
-            : href !== '/' && here.startsWith(href) ? ' aria-current="true"' : ''
-          return `<a href="${href}"${current}>${label}</a>`
+        .map((entry) => {
+          const [href, label, children] = entry
+          if (!children) return link(entry)
+          return `<details class="menu${here.startsWith(href) ? ' here' : ''}"><summary>${label}<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5"/></svg></summary><ul>${children.map((c) => `<li>${link(c)}</li>`).join('')}</ul></details>`
         })
         .join('')
       return html.replace(
