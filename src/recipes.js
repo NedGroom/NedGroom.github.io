@@ -77,4 +77,5 @@ export const RECIPES = {
   'romesco': [['Food Network', 'https://www.foodnetwork.com/recipes/salsa-romesco-romesco-sauce-2131417.amp'], ['Harvard Nutrition Source', 'https://nutritionsource.hsph.harvard.edu/spanish-romesco-sauce/'], ['Tasting Table', 'https://www.tastingtable.com/687390/how-to-make-romesco-sauce/']],
   'paella': [['Visit Valencia', 'https://visitvalencia.com/en/what-to-do-valencia/gastronomy/what-to-eat/paella-valenciana-recipe'], ['Saveur', 'https://www.saveur.com/chicken-rabbit-paella-recipe/'], ['Patient', 'https://patient.info/recipes/high-protein-recipes/paella-valenciana']],
   'spinach-chickpeas': [['Spanish Sabores', 'https://spanishsabores.com/wprm_print/19871'], ['Smitten Kitchen', 'https://smittenkitchen.com/2010/03/spinach-and-chickpeas/'], ['delicious.', 'https://www.deliciousmagazine.co.uk/?p=83529']],
+  'pad-kra-pao': [['Hungry in Thailand', 'https://hungryinthailand.com/pad-kra-pao/'], ['Dan Hong', 'https://www.sbs.com.au/food/recipe/pad-krapow/o2a1azg3d'], ['Saveur', 'https://saveur.com/recipes/old-school-pad-gaprao-recipe'], ['Hot Thai Kitchen', 'https://hot-thai-kitchen.com/holy-basil-stir-fry/print/6663']],
 }

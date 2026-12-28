@@ -26,6 +26,7 @@ export const OTHER = new Set([
   'tofu puffs', 'peanuts or peanut butter', 'beef bones', 'stewing beef', 'raw steak', 'lamb', 'prunes', 'almonds',
   'vermicelli or rice', 'lentils', 'celery', 'boiled egg', 'plantain', 'corn tortilla', 'bread', 'pumpkin seeds', 'Mexican chocolate', 'tomatillo', 'banana leaf', 'pickled red onion', 'corn tortillas', 'honey wine or red wine',
   'pineapple', 'flatbread', 'lettuce', 'cucumber', 'yogurt sauce', 'salsa', 'lamb or beef', 'kidney beans or black-eyed beans', 'leek', 'lemon or lime juice', 'macaroni', 'vermicelli', 'goat', 'almonds or hazelnuts', 'rabbit', 'green beans', 'butter beans', 'paella rice', 'snails', 'olive oil',
+  'fried egg',
   'pork mince', 'pork', 'tofu', 'cornflour', 'leftover marinade', 'desiccated coconut', 'candlenuts',
   'whole black urad dal', 'soaked chana dal',
 ])
@@ -432,4 +433,11 @@ export const CARDS = [
     ['Blend', '?vinegar', 'to a paste with the bread and garlic'],
     ['Simmer', 'chickpeas, spinach, ?tomato', 'wilt the spinach first'],
   ], { sub: 'Espinacas con garbanzos', country: 'Spain' }),
+  card('pad-kra-pao', 'Pad kra pao', 'meat', [
+    ['Pound', 'garlic, fresh red chillies', "bird's eye, as many as you can take"],
+    ['Fry', 'pork mince', 'after the paste turns golden'],
+    ['Season', 'fish sauce, sugar, ?oyster sauce, ?soy sauce, ?dark soy sauce, ?green beans, ?onion'],
+    ['Finish', 'holy basil', 'off the heat, until it wilts'],
+    ['Serve', 'rice, ?fried egg'],
+  ], { sub: 'Holy basil stir-fry', country: 'Thailand', note: 'Thai basil will do instead of holy basil. Chicken mince works too.' }),
 ]
