@@ -1,5 +1,7 @@
 // The deck. To edit a card, change its lines here.
-// Each stage is [name, spices, optional spices, note about the stage].
+// Each stage is [name, ingredients in the order they go in, note about the stage].
+// A ? before an ingredient means optional, or that good recipes disagree on it.
+// Spices are listed in spices.js; anything else must be in OTHER below.
 
 export const KINDS = {
   any: 'Any base',
@@ -9,75 +11,183 @@ export const KINDS = {
   dal: 'Dal',
 }
 
-const G = 'garam masala', M = 'kasuri methi', K = 'Kashmiri chilli powder'
-const T = 'turmeric', CP = 'coriander powder', UP = 'cumin powder', CS = 'cumin seeds'
-const BL = 'bay leaf', GC = 'green cardamom', BC = 'black cardamom', CL = 'cloves'
-const CN = 'cinnamon stick', PP = 'black peppercorns', DC = 'dried red chillies'
-const MS = 'mustard seeds', FS = 'fenugreek seeds', CV = 'curry leaves', AS = 'asafoetida'
-const CO = 'coriander seeds', FN = 'fennel seeds'
+export const OTHER = new Set([
+  'onion', 'fried onions', 'small onions', 'shallots', 'ginger', 'garlic', 'ginger and garlic',
+  'tomato', 'peppers', 'peas', 'spinach', 'potato', 'cauliflower', 'roasted aubergine', 'mixed vegetables',
+  'yogurt', 'cream', 'butter', 'ghee', 'ghee or mustard oil', 'coconut oil',
+  'coconut', 'coconut milk', 'coconut pieces', 'cashews', 'cashews or almonds', 'peanuts', 'raisins',
+  'lemon', 'vinegar', 'tamarind', 'kokum or tamarind', 'kokum or lemon', 'kudampuli',
+  'sugar', 'jaggery', 'tea bag', 'kewra water',
+  'chickpeas', 'kidney beans', 'toor dal', 'toor or moong dal', 'moong dal', 'red lentils',
+  'whole black urad dal', 'soaked chana dal',
+])
+
+const card = (id, name, kind, stages, extra) => ({
+  id, name, kind, ...extra,
+  stages: stages.map(([title, list, note]) => ({
+    title, note,
+    items: list.split(', ').map((t) => ({ text: t.replace(/^\?/, ''), optional: t[0] === '?' })),
+  })),
+})
 
 export const CARDS = [
-  { id: 'butter-chicken', name: 'Butter chicken', sub: 'Murgh makhani', kind: 'meat', stages: [
-    ['Marinade', [K, G], [UP]], ['Whole spices', [GC, CL, CN], [BL]], ['Ground spices', [K]], ['Finish', [M, G]]] },
-  { id: 'tikka-masala', name: 'Chicken tikka masala', kind: 'meat', stages: [
-    ['Marinade', [K, T, UP, CP, G]], ['Whole spices', [CS], [GC, BL]], ['Ground spices', [T, CP, UP, K], ['paprika']], ['Finish', [G, M]]] },
-  { id: 'korma', name: 'Korma', kind: 'any', stages: [
-    ['Whole spices', [GC, CL, CN, BL], [PP]], ['Ground spices', [CP, 'a pinch of turmeric'], ['white pepper']], ['Finish', [G], ['cardamom powder', 'saffron']]] },
-  { id: 'rogan-josh', name: 'Rogan josh', sub: 'Kashmiri style', kind: 'meat', note: 'Restaurant versions add onion and tomato, with coriander and cumin powder.', stages: [
-    ['Whole spices', [BC, GC, CL, CN, BL, AS]], ['Ground spices', [K, 'fennel powder', 'dry ginger powder']], ['Finish', [], [G]]] },
-  { id: 'vindaloo', name: 'Vindaloo', sub: 'Goan style', kind: 'any', stages: [
-    ['Paste', ['dried Kashmiri chillies', CS, PP, CL, 'cinnamon', T], [MS], 'with vinegar, garlic, ginger'], ['Finish', [], [G]]] },
-  { id: 'madras', name: 'Madras', kind: 'any', stages: [
-    ['Whole spices', [CS], [MS, CV]], ['Ground spices', [T, CP, UP, 'hot chilli powder'], ['fenugreek powder']], ['Finish', [G]]] },
-  { id: 'jalfrezi', name: 'Jalfrezi', kind: 'any', stages: [
-    ['Whole spices', [CS]], ['Ground spices', [T, CP, UP, K, 'fresh green chillies']], ['Finish', [G]]] },
-  { id: 'dopiaza', name: 'Dopiaza', kind: 'any', stages: [
-    ['Whole spices', [BL, GC, CL, CN], [PP]], ['Ground spices', [T, CP, UP, K]], ['Finish', [G]]] },
-  { id: 'bhuna', name: 'Bhuna', kind: 'any', stages: [
-    ['Whole spices', [CS, BL, GC, CN]], ['Ground spices', [T, CP, UP, 'chilli powder']], ['Finish', [G], [M]]] },
-  { id: 'kadai-chicken', name: 'Kadai chicken', kind: 'meat', stages: [
-    ['Kadai masala', [CO, DC], [CS, PP], 'dry-roast, coarsely crush'], ['Ground spices', [T, K]], ['Finish', [M, G]]] },
-  { id: 'chettinad', name: 'Chicken Chettinad', kind: 'meat', stages: [
-    ['Paste', [CO, CS, FN, PP, DC, CL, 'cinnamon', GC, 'star anise'], ['poppy seeds', 'stone flower'], 'dry-roast, grind, often with coconut'], ['Whole spices', [FN, CV], ['star anise']], ['Ground spices', [T]]] },
-  { id: 'laal-maas', name: 'Laal maas', kind: 'meat', note: 'Traditionally smoked at the end with a hot coal and ghee (dhungar).', stages: [
-    ['Whole spices', ['dried Mathania or Kashmiri chillies', BC, GC, CL, BL], [CN]], ['Ground spices', [K, CP, T]], ['Finish', [], [G]]] },
-  { id: 'keema-matar', name: 'Keema matar', kind: 'meat', stages: [
-    ['Whole spices', [CS, BL], [GC, CN]], ['Ground spices', [T, CP, UP, K]], ['Finish', [G]]] },
-  { id: 'goan-fish', name: 'Goan fish curry', kind: 'fish', note: 'Soured with kokum or tamarind.', stages: [
-    ['Paste', ['dried Kashmiri chillies', CO, CS, PP, T], [], 'ground with coconut']] },
-  { id: 'kerala-fish', name: 'Kerala fish curry', sub: 'Meen curry', kind: 'fish', note: 'Soured with kudampuli (Malabar tamarind).', stages: [
-    ['Whole spices', [MS, FS, CV]], ['Ground spices', [K, CP, T]]] },
-  { id: 'palak-paneer', name: 'Palak paneer', kind: 'veg', stages: [
-    ['Whole spices', [CS], [BL]], ['Ground spices', [T, CP, K]], ['Finish', [G, M]]] },
-  { id: 'matar-paneer', name: 'Matar paneer', kind: 'veg', stages: [
-    ['Whole spices', [CS, BL]], ['Ground spices', [T, CP, UP, K]], ['Finish', [G, M]]] },
-  { id: 'chana-masala', name: 'Chana masala', kind: 'veg', stages: [
-    ['Whole spices', [CS, BL], [BC, CN]], ['Ground spices', [T, CP, UP, K], ['anardana powder']], ['Finish', ['amchur', G], [M]]] },
-  { id: 'rajma', name: 'Rajma', kind: 'veg', stages: [
-    ['Whole spices', [CS, BL]], ['Ground spices', [T, CP, UP, K]], ['Finish', [G, M]]] },
-  { id: 'aloo-gobi', name: 'Aloo gobi', kind: 'veg', stages: [
-    ['Whole spices', [CS]], ['Ground spices', [T, CP, K]], ['Finish', [G], ['amchur']]] },
-  { id: 'baingan-bharta', name: 'Baingan bharta', kind: 'veg', stages: [
-    ['Whole spices', [CS]], ['Ground spices', [T, CP, K]], ['Finish', [G]]] },
+  card('butter-chicken', 'Butter chicken', 'meat', [
+    ['Marinade', 'yogurt, lemon, ginger and garlic, Kashmiri chilli powder, garam masala, ?cumin powder'],
+    ['Whole spices', '?green cardamom, ?cloves, ?cinnamon stick, ?bay leaf'],
+    ['Sauce', 'butter, ?onion, ginger and garlic, Kashmiri chilli powder, tomato'],
+    ['Finish', 'cream, garam masala, ?kasuri methi'],
+  ], { sub: 'Murgh makhani' }),
+  card('tikka-masala', 'Chicken tikka masala', 'meat', [
+    ['Marinade', 'yogurt, lemon, ginger and garlic, garam masala, paprika, turmeric, ?cumin powder, ?coriander powder'],
+    ['Whole spices', '?cumin seeds, ?green cardamom, ?bay leaf'],
+    ['Sauce', 'onion, ginger and garlic, cumin powder, coriander powder, turmeric, paprika, garam masala, tomato'],
+    ['Finish', 'cream, ?kasuri methi'],
+  ]),
+  card('korma', 'Korma', 'any', [
+    ['Whole spices', 'green cardamom, cloves, cinnamon stick, bay leaf, ?black peppercorns'],
+    ['Sauce', 'ginger and garlic, coriander powder, ?Kashmiri chilli powder, ?garam masala, yogurt, fried onions, cashews or almonds'],
+    ['Finish', 'mace, nutmeg, ?cardamom powder, ?saffron, ?kewra water'],
+  ]),
+  card('rogan-josh', 'Rogan josh', 'meat', [
+    ['Whole spices', 'black cardamom, green cardamom, cloves, cinnamon stick, bay leaf, asafoetida'],
+    ['Sauce', 'Kashmiri chilli powder, yogurt, fennel powder, dry ginger powder'],
+    ['Finish', '?garam masala'],
+  ], { sub: 'Kashmiri style', note: 'Restaurant versions add onion and tomato, with coriander and cumin powder.' }),
+  card('vindaloo', 'Vindaloo', 'any', [
+    ['Paste', 'dried Kashmiri chillies, cumin seeds, black peppercorns, cloves, cinnamon, turmeric, ?coriander seeds, ?green cardamom, ?mustard seeds, ginger and garlic, vinegar', 'also the marinade'],
+    ['Sauce', 'onion, sugar'],
+  ], { sub: 'Goan style' }),
+  card('madras', 'Madras', 'any', [
+    ['Whole spices', 'mustard seeds, curry leaves, ?cumin seeds, ?dried red chillies'],
+    ['Sauce', 'onion, ginger and garlic, turmeric, coriander powder, cumin powder, hot chilli powder, ?fenugreek powder, tomato'],
+    ['Finish', 'tamarind, ?coconut, ?garam masala'],
+  ]),
+  card('jalfrezi', 'Jalfrezi', 'any', [
+    ['Stir-fry', 'onion, peppers, fresh green chillies', 'set aside, add back at the end'],
+    ['Whole spices', '?cumin seeds'],
+    ['Sauce', 'onion, ginger and garlic, turmeric, coriander powder, cumin powder, Kashmiri chilli powder, garam masala, tomato'],
+  ]),
+  card('dopiaza', 'Dopiaza', 'any', [
+    ['Whole spices', 'green cardamom, ?cloves, ?cinnamon stick, ?bay leaf, ?black peppercorns'],
+    ['Sauce', 'onion, ginger and garlic, turmeric, coriander powder, cumin powder, Kashmiri chilli powder, yogurt, tomato'],
+    ['Finish', 'fried onions, garam masala'],
+  ]),
+  card('bhuna', 'Bhuna', 'any', [
+    ['Whole spices', 'cinnamon stick, bay leaf, ?green cardamom, ?cloves, ?cumin seeds'],
+    ['Sauce', 'onion, ginger and garlic, coriander powder, cumin powder, ?turmeric, chilli powder, garam masala, tomato, ?yogurt'],
+    ['Finish', '?kasuri methi'],
+  ]),
+  card('kadai-chicken', 'Kadai chicken', 'meat', [
+    ['Kadai masala', 'coriander seeds, cumin seeds, black peppercorns, dried red chillies, ?fennel seeds', 'dry-roast, coarsely crush'],
+    ['Sauce', 'onion, ginger and garlic, turmeric, Kashmiri chilli powder, tomato'],
+    ['Finish', 'peppers, kasuri methi, ?garam masala, ?cream'],
+  ]),
+  card('chettinad', 'Chicken Chettinad', 'meat', [
+    ['Paste', 'coriander seeds, cumin seeds, fennel seeds, black peppercorns, dried red chillies, cloves, cinnamon, green cardamom, star anise, ?poppy seeds, ?stone flower, coconut', 'dry-roast, then grind'],
+    ['Whole spices', 'fennel seeds, curry leaves, ?star anise'],
+    ['Sauce', 'onion, ginger and garlic, turmeric, tomato'],
+  ]),
+  card('laal-maas', 'Laal maas', 'meat', [
+    ['Chilli paste', 'dried Mathania or Kashmiri chillies, garlic'],
+    ['Whole spices', 'ghee or mustard oil, black cardamom, green cardamom, cloves, bay leaf, ?cinnamon stick'],
+    ['Sauce', 'onion, ginger and garlic, Kashmiri chilli powder, coriander powder, cumin powder, turmeric, yogurt'],
+    ['Finish', '?garam masala'],
+  ], { note: 'Traditionally smoked at the end with a hot coal and ghee (dhungar).' }),
+  card('keema-matar', 'Keema matar', 'meat', [
+    ['Whole spices', 'cumin seeds, bay leaf, ?green cardamom, ?cinnamon stick'],
+    ['Sauce', 'onion, ginger and garlic, turmeric, coriander powder, cumin powder, Kashmiri chilli powder, tomato, ?yogurt'],
+    ['Finish', 'peas, garam masala'],
+  ]),
+  card('goan-fish', 'Goan fish curry', 'fish', [
+    ['Paste', 'dried Kashmiri chillies, coriander seeds, cumin seeds, ?black peppercorns, turmeric, ginger and garlic, coconut'],
+    ['Sauce', 'onion, ?tomato, ?coconut milk, kokum or tamarind'],
+  ]),
+  card('kerala-fish', 'Kerala fish curry', 'fish', [
+    ['Whole spices', 'coconut oil, mustard seeds, fenugreek seeds, curry leaves'],
+    ['Sauce', 'shallots, ginger and garlic, Kashmiri chilli powder, ?coriander powder, turmeric, kudampuli, ?coconut milk'],
+  ], { sub: 'Meen curry', note: 'Kudampuli is Malabar tamarind. Kokum or tamarind can stand in.' }),
+  card('palak-paneer', 'Palak paneer', 'veg', [
+    ['Whole spices', 'cumin seeds, ?bay leaf'],
+    ['Sauce', 'onion, ginger and garlic, turmeric, ?coriander powder, Kashmiri chilli powder, ?tomato, spinach'],
+    ['Finish', 'cream, garam masala, ?kasuri methi'],
+  ]),
+  card('matar-paneer', 'Matar paneer', 'veg', [
+    ['Whole spices', 'cumin seeds, ?bay leaf'],
+    ['Sauce', 'onion, ginger and garlic, turmeric, coriander powder, ?cumin powder, Kashmiri chilli powder, tomato, cashews'],
+    ['Finish', 'peas, garam masala, ?kasuri methi, ?cream'],
+  ]),
+  card('chana-masala', 'Chana masala', 'veg', [
+    ['Boil', 'chickpeas, ?tea bag'],
+    ['Whole spices', 'cumin seeds, ?bay leaf, ?black cardamom, ?cinnamon stick'],
+    ['Sauce', 'onion, ginger and garlic, turmeric, coriander powder, cumin powder, Kashmiri chilli powder, garam masala, tomato'],
+    ['Finish', 'amchur or anardana powder, ?kasuri methi'],
+  ]),
+  card('rajma', 'Rajma', 'veg', [
+    ['Boil', 'kidney beans'],
+    ['Whole spices', 'cumin seeds, ?bay leaf'],
+    ['Sauce', 'onion, ginger and garlic, turmeric, coriander powder, ?cumin powder, Kashmiri chilli powder, garam masala, tomato'],
+    ['Finish', '?kasuri methi, ?cream'],
+  ]),
+  card('aloo-gobi', 'Aloo gobi', 'veg', [
+    ['Whole spices', 'cumin seeds'],
+    ['Sauce', '?onion, ?ginger and garlic, turmeric, coriander powder, Kashmiri chilli powder, ?tomato, potato, cauliflower'],
+    ['Finish', 'amchur, ?garam masala'],
+  ]),
+  card('baingan-bharta', 'Baingan bharta', 'veg', [
+    ['Whole spices', 'cumin seeds'],
+    ['Sauce', 'onion, ginger and garlic, ?turmeric, ?coriander powder, Kashmiri chilli powder, tomato, roasted aubergine'],
+    ['Finish', '?garam masala'],
+  ], { note: 'Char the aubergine over a flame, then mash it. The smoke is the main flavour.' }),
 
-  { id: 'tadka-dal', name: 'Tadka dal', sub: 'Toor dal', kind: 'dal', stages: [
-    ['Boil', [T]], ['Tadka', [CS, DC, AS, 'Kashmiri chilli powder (off the heat)'], [MS, CV]], ['Finish', [], [G]]] },
-  { id: 'dal-fry', name: 'Dal fry', kind: 'dal', stages: [
-    ['Boil', [T]], ['Whole spices', [CS, 'dried red chilli', AS]], ['Ground spices', [CP, K], [UP]], ['Finish', [G, M]]] },
-  { id: 'dal-makhani', name: 'Dal makhani', kind: 'dal', stages: [
-    ['Whole spices', [CS], [BL, GC]], ['Ground spices', [K], [CP]], ['Finish', [G, M]]] },
-  { id: 'chana-dal', name: 'Chana dal', kind: 'dal', stages: [
-    ['Boil', [T]], ['Tadka', [CS, BL, DC, AS], [CN, CL]], ['Ground spices', [CP, K]], ['Finish', [G]]] },
-  { id: 'masoor-dal', name: 'Masoor dal', sub: 'Red lentils', kind: 'dal', stages: [
-    ['Boil', [T]], ['Tadka', [CS, DC], ['mustard seeds or nigella seeds']], ['Finish', [], [G]]] },
-  { id: 'moong-dal', name: 'Moong dal', kind: 'dal', stages: [
-    ['Boil', [T]], ['Tadka', [CS, AS, 'dried red chilli'], [K]]] },
-  { id: 'dal-palak', name: 'Dal palak', kind: 'dal', stages: [
-    ['Boil', [T]], ['Tadka', [CS, DC, AS]], ['Ground spices', [CP, K]], ['Finish', [], [G]]] },
-  { id: 'sambar', name: 'Sambar', kind: 'dal', stages: [
-    ['Boil', [T]], ['Sambar powder', [CO, 'chana dal', 'urad dal', CS, FS, PP, DC, CV], ['cinnamon'], 'simmered with vegetables and tamarind'], ['Tadka', [MS, FS, DC, CV, AS]]] },
-  { id: 'gujarati-dal', name: 'Gujarati dal', kind: 'dal', note: 'Sweet and sour from jaggery and kokum or lemon.', stages: [
-    ['Boil', [T]], ['Tadka', [MS, CS, FS, CL, CN, DC, CV, AS]], ['Ground spices', [K]]] },
-  { id: 'cholar-dal', name: 'Cholar dal', sub: 'Bengali chana dal', kind: 'dal', note: 'Usually cooked with coconut pieces and a little sugar.', stages: [
-    ['Boil', [T]], ['Tadka', [BL, CS, DC, CN, GC, CL]], ['Ground spices', [UP], [K]], ['Finish', [G]]] },
+  card('tadka-dal', 'Tadka dal', 'dal', [
+    ['Boil', 'toor dal, turmeric'],
+    ['Tadka', 'ghee, cumin seeds, ?mustard seeds, dried red chillies, ?curry leaves, asafoetida, garlic, onion, tomato, Kashmiri chilli powder'],
+  ], { sub: 'Toor dal' }),
+  card('dal-fry', 'Dal fry', 'dal', [
+    ['Boil', 'toor dal, turmeric'],
+    ['Whole spices', '?mustard seeds, cumin seeds, dried red chilli, asafoetida'],
+    ['Sauce', 'onion, ginger and garlic, ?coriander powder, ?cumin powder, Kashmiri chilli powder, tomato'],
+    ['Finish', '?garam masala, ?kasuri methi'],
+  ]),
+  card('dal-makhani', 'Dal makhani', 'dal', [
+    ['Boil', 'whole black urad dal, kidney beans'],
+    ['Whole spices', '?cumin seeds, ?bay leaf, ?green cardamom'],
+    ['Sauce', 'butter, onion, ginger and garlic, Kashmiri chilli powder, ?coriander powder, garam masala, tomato'],
+    ['Finish', 'cream, ?kasuri methi'],
+  ]),
+  card('chana-dal', 'Chana dal', 'dal', [
+    ['Boil', 'soaked chana dal, turmeric'],
+    ['Sauce', 'onion, ginger and garlic, coriander powder, Kashmiri chilli powder, garam masala, tomato'],
+    ['Tadka', 'cumin seeds, ?mustard seeds, ?bay leaf, ?cinnamon stick, ?cloves, dried red chillies, ?asafoetida'],
+  ]),
+  card('masoor-dal', 'Masoor dal', 'dal', [
+    ['Boil', 'red lentils, turmeric, tomato'],
+    ['Tadka', 'cumin seeds, ?mustard seeds, dried red chillies, garlic, onion, ?asafoetida'],
+    ['Finish', '?garam masala'],
+  ], { sub: 'Red lentils' }),
+  card('moong-dal', 'Moong dal', 'dal', [
+    ['Boil', 'moong dal, turmeric, onion, tomato, ginger'],
+    ['Tadka', 'cumin seeds, ?mustard seeds, garlic, dried red chilli, ?curry leaves, asafoetida, ?Kashmiri chilli powder'],
+  ]),
+  card('dal-palak', 'Dal palak', 'dal', [
+    ['Boil', 'toor or moong dal, turmeric'],
+    ['Tadka', 'cumin seeds, ?mustard seeds, dried red chillies, asafoetida'],
+    ['Sauce', '?onion, ginger and garlic, ?coriander powder, ?Kashmiri chilli powder, ?tomato, spinach'],
+  ]),
+  card('sambar', 'Sambar', 'dal', [
+    ['Boil', 'toor dal, turmeric'],
+    ['Sambar powder', 'coriander seeds, chana dal, urad dal, cumin seeds, fenugreek seeds, black peppercorns, dried red chillies, curry leaves, ?cinnamon', 'roast, then grind'],
+    ['Simmer', 'small onions, tomato, mixed vegetables, tamarind, ?jaggery'],
+    ['Tadka', 'mustard seeds, fenugreek seeds, dried red chillies, curry leaves, asafoetida'],
+  ]),
+  card('gujarati-dal', 'Gujarati dal', 'dal', [
+    ['Boil', 'toor dal, peanuts, turmeric'],
+    ['Simmer', 'tomato, ginger, Kashmiri chilli powder, coriander powder, jaggery, kokum or lemon'],
+    ['Tadka', 'ghee, mustard seeds, cumin seeds, fenugreek seeds, cloves, cinnamon stick, dried red chillies, curry leaves, asafoetida'],
+  ]),
+  card('cholar-dal', 'Cholar dal', 'dal', [
+    ['Boil', 'soaked chana dal, turmeric'],
+    ['Tadka', 'ghee, coconut pieces, ?raisins, bay leaf, cumin seeds, dried red chillies, cinnamon stick, green cardamom, cloves, ?asafoetida, ginger'],
+    ['Finish', 'sugar, ?cumin powder, ?Kashmiri chilli powder, ?garam masala'],
+  ], { sub: 'Bengali chana dal' }),
 ]

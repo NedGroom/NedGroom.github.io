@@ -1,3 +1,5 @@
+import { OTHER } from './cards.js'
+
 // What each spice looks like: [colour, shape]. Drawn in the tins and used as
 // the coloured dot beside each spice on the back of a card.
 export const SPICES = {
@@ -16,6 +18,8 @@ export const SPICES = {
   'fenugreek powder': ['#cb9c38', 'powder'],
   'anardana powder': ['#7a1f33', 'powder'],
   'amchur': ['#cdb07a', 'powder'],
+  'mace': ['#c9722b', 'thread'],
+  'nutmeg': ['#8b5e3c', 'powder'],
   'saffron': ['#d9480f', 'thread'],
   'kasuri methi': ['#6f7a3a', 'thread'],
   'cumin seeds': ['#96703f', 'seed'],
@@ -43,25 +47,23 @@ export const SPICES = {
 // Card wording to the spice it means.
 export function canonical(text) {
   if (SPICES[text]) return text
-  if (/pinch of turmeric/.test(text)) return 'turmeric'
+  if (/^amchur/.test(text)) return 'amchur'
   if (/^Kashmiri chilli powder/.test(text)) return 'Kashmiri chilli powder'
   if (/hot chilli powder/.test(text)) return 'chilli powder'
   if (/green chillies/.test(text)) return 'green chillies'
   if (/^dried .*chill/.test(text)) return 'dried red chillies'
   if (/^cinnamon/.test(text)) return 'cinnamon'
-  if (/^mustard seeds/.test(text)) return 'mustard seeds'
-  throw new Error(`No spice called "${text}" in src/spices.js`)
+  throw new Error(`"${text}" is not in SPICES (spices.js) or OTHER (cards.js)`)
 }
 
 // Unique spices on a card, required ones first: [{ name, optional }]
 export function spicesOf(card) {
   const seen = new Map()
-  for (const pick of [1, 2])
-    for (const stage of card.stages)
-      for (const text of stage[pick] ?? []) {
-        const name = canonical(text)
-        if (!seen.has(name)) seen.set(name, { name, optional: pick === 2 })
-      }
+  const all = card.stages.flatMap((s) => s.items).filter((i) => !OTHER.has(i.text))
+  for (const { text, optional } of [...all.filter((i) => !i.optional), ...all.filter((i) => i.optional)]) {
+    const name = canonical(text)
+    if (!seen.has(name)) seen.set(name, { name, optional })
+  }
   return [...seen.values()]
 }
 

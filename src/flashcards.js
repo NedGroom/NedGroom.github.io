@@ -1,7 +1,7 @@
 import './site.css'
 import './menu.js'
 import './cards.css'
-import { CARDS, KINDS } from './cards.js'
+import { CARDS, KINDS, OTHER } from './cards.js'
 import { installSpices, spicesOf } from './spices.js'
 import { front, back } from './card-view.js'
 import { load, save } from './cookie.js'
@@ -11,6 +11,7 @@ installSpices()
 const $ = (id) => document.getElementById(id)
 const deck = $('deck')
 const spiceNames = new Map(CARDS.map((c) => [c.id, spicesOf(c).map((s) => s.name)]))
+const others = new Map(CARDS.map((c) => [c.id, c.stages.flatMap((s) => s.items.map((i) => i.text)).filter((t) => OTHER.has(t))]))
 
 // Kept in a cookie: favourites, view, sort, which side is up, and your place.
 const saved = load()
@@ -33,7 +34,7 @@ function visible() {
   const q = state.text.trim().toLowerCase()
   const list = CARDS.filter((c) =>
     (state.kind === 'all' || c.kind === state.kind) &&
-    (!state.spice || spiceNames.get(c.id).includes(state.spice)) &&
+    (!state.spice || [...spiceNames.get(c.id), ...others.get(c.id)].includes(state.spice)) &&
     (!state.onlyFavs || state.favs.has(c.id)) &&
     (!q || `${c.name} ${c.sub ?? ''}`.toLowerCase().includes(q)))
   const count = (c) => spiceNames.get(c.id).length
@@ -63,7 +64,7 @@ function paintCard(id) {
   el.classList.toggle('is-back', b)
   el.querySelector('.front').inert = b
   el.querySelector('.back').inert = !b
-  el.querySelector('.turn').textContent = b ? 'Show front' : 'Show spices'
+  el.querySelector('.turn').textContent = b ? 'Show front' : 'Show back'
   el.querySelector('.fav').setAttribute('aria-pressed', state.favs.has(id))
 }
 
@@ -110,8 +111,9 @@ function turn(id) {
 // Controls
 $('kinds').insertAdjacentHTML('beforeend', [['all', 'All'], ...Object.entries(KINDS)]
   .map(([v, l]) => `<label><input type="radio" name="kind" value="${v}"><span>${l}</span></label>`).join(''))
-$('spice').insertAdjacentHTML('beforeend', [...new Set([...spiceNames.values()].flat())]
-  .sort((a, b) => a.localeCompare(b)).map((n) => `<option>${n}</option>`).join(''))
+const options = (label, map) => `<optgroup label="${label}">${[...new Set([...map.values()].flat())]
+  .sort((a, b) => a.localeCompare(b)).map((n) => `<option>${n}</option>`).join('')}</optgroup>`
+$('spice').insertAdjacentHTML('beforeend', options('Spices', spiceNames) + options('Everything else', others))
 
 // Arrow keys on a focused radio button change the option. After a mouse or touch
 // choice, let go of focus so the arrows move through the cards instead.

@@ -24,10 +24,19 @@
 .stages li { display: flex; align-items: center; gap: 1.4cqw; }
 .stages i { width: .68em; height: .68em; border-radius: 50%; background: var(--c); border: .1em solid var(--c); box-shadow: 0 0 0 .5px #0005; flex: none; }
 .stages .opt { font-style: normal; color: #55526b; }
-.stages .opt::after { content: '(optional)'; font-size: .82em; margin-left: -.2em; }
+.stages .other { --c: #1d1a33; border-radius: 0; transform: rotate(45deg) scale(.82); box-shadow: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .stages .opt i { background: none; box-shadow: none; }
 .note { padding: 3cqw 7cqw 0; font-size: 5.2cqw; line-height: 1.25; }
-.dense .stages { font-size: 4.75cqw; gap: 2.2cqw; line-height: 1.25; }
+.dense .stages { font-size: 5.35cqw; gap: 2.4cqw; line-height: 1.27; }
+.tight .stages { font-size: 4.95cqw; gap: 2.1cqw; line-height: 1.24; }
+.tight .note { font-size: 4.3cqw; padding-top: 1.8cqw; }
+.key { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; margin-top: 1rem; }
+.key span { display: flex; align-items: center; gap: .55rem; }
+.key i { width: .8em; height: .8em; border: 2px solid currentColor; border-radius: 50%; }
+.key .dot { background: #eba90f; border-color: #eba90f; }
+.key .dia { border-radius: 0; transform: rotate(45deg) scale(.85); background: currentColor; }
+.key .open { background: none; }
 .dense .note { font-size: 4.7cqw; padding-top: 2cqw; }
 
 /* Flashcards page */

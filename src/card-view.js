@@ -1,8 +1,12 @@
-import { KINDS } from './cards.js'
+import { KINDS, OTHER } from './cards.js'
 import { SPICES, canonical, spicesOf, tin } from './spices.js'
 
-const item = (optional) => (text) =>
-  `<li${optional ? ' class="opt"' : ''}><i style="--c:${SPICES[canonical(text)][0]}"></i>${text}</li>`
+// Circle: spice, in its own colour. Diamond: anything else. Hollow: optional.
+const item = ({ text, optional }) => {
+  const other = OTHER.has(text)
+  const mark = other ? '<i class="other"></i>' : `<i style="--c:${SPICES[canonical(text)][0]}"></i>`
+  return `<li${optional ? ' class="opt"' : ''}>${mark}${text}${optional ? '<span class="sr"> (optional)</span>' : ''}</li>`
+}
 
 export function front(card) {
   return `<div class="face front k-${card.kind}">
@@ -12,11 +16,11 @@ export function front(card) {
 }
 
 export function back(card) {
-  const stages = card.stages.map(([name, spices, optional = [], note]) => `
-    <section><h4>${name}${note ? ` <span>${note}</span>` : ''}</h4>
-    <ul>${spices.map(item(false)).join('')}${optional.map(item(true)).join('')}</ul></section>`).join('')
-  const lines = card.stages.reduce((n, s) => n + 1.4 + (s[1].length + (s[2]?.length ?? 0)) / 1.7, card.note ? 2 : 0)
-  return `<div class="face back k-${card.kind}${lines > 12.9 ? ' dense' : ''}">
+  const stages = card.stages.map(({ title, items, note }) => `
+    <section><h4>${title}${note ? ` <span>${note}</span>` : ''}</h4><ul>${items.map(item).join('')}</ul></section>`).join('')
+  const count = card.stages.reduce((n, s) => n + 2 + s.items.length, card.note ? 3 : 0)
+  const size = count > 25 ? ' tight' : count > 18 ? ' dense' : ''
+  return `<div class="face back k-${card.kind}${size}">
     <h3>${card.name}</h3>
     <div class="stages">${stages}</div>
     ${card.note ? `<p class="note">${card.note}</p>` : ''}
