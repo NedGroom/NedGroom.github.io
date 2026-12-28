@@ -20,6 +20,7 @@ export const OTHER = new Set([
   'sugar', 'jaggery', 'tea bag', 'kewra water',
   'chickpeas', 'kidney beans', 'toor dal', 'toor or moong dal', 'moong dal', 'red lentils',
   'beef', 'chicken', 'fish cakes', 'boiled eggs', 'egg strips', 'cheese', 'sweet potato', 'sweet potato noodles', 'red pepper',
+  'eggs', 'egg', 'rice', 'courgette', 'prawns and clams', 'apple', 'flour', 'tomato paste', 'pickled ginger',
   'pork mince', 'pork', 'tofu', 'cornflour', 'leftover marinade', 'desiccated coconut', 'candlenuts', 'fish sauce',
   'whole black urad dal', 'soaked chana dal',
 ])
@@ -240,4 +241,30 @@ export const CARDS = [
     ['Fry in turn', 'onion, mushrooms, carrot, ?red pepper, spinach, spring onion, beef', 'each into one big bowl'],
     ['Toss', 'sweet potato noodles, soy sauce, sugar, garlic, sesame oil, black pepper, sesame seeds, ?egg strips'],
   ], { sub: 'Sweet potato noodles', country: 'Korea', note: 'Spinach can be blanched instead of fried.' }),
+  card('sundubu-jjigae', 'Sundubu jjigae', 'any', [
+    ['Fry', 'gochugaru, garlic, onion, ?pork, ?kimchi, ?sesame oil', 'low heat; gochugaru burns easily'],
+    ['Simmer', 'anchovy stock, soft tofu, ?courgette, ?prawns and clams, ?soy sauce, ?fish sauce, ?sugar'],
+    ['Finish', 'spring onion, ?egg, ?black pepper', 'crack the egg in while it bubbles'],
+  ], { sub: 'Soft tofu stew', country: 'Korea' }),
+  card('japanese-curry', 'Japanese curry', 'meat', [
+    ['Brown', 'beef'],
+    ['Soften', 'onion, garlic, ginger, ?tomato paste'],
+    ['Simmer', 'stock, carrot, potato, apple, soy sauce, ?Worcestershire sauce, ?peas'],
+    ['Roux', 'butter, flour, curry powder, ?garam masala, ?cayenne', 'stir in to thicken'],
+  ], { sub: 'Kare raisu', country: 'Japan', note: 'The curry powder can be fried with the onions instead.' }),
+  card('teriyaki-chicken', 'Teriyaki chicken', 'meat', [
+    ['Fry', 'chicken, ?black pepper', 'skin side down first'],
+    ['Glaze', 'soy sauce, mirin, sake, sugar', 'reduce until it coats the chicken'],
+  ], { country: 'Japan', note: 'The chicken is not marinated.' }),
+  card('gyudon', 'Gyudon', 'meat', [
+    ['Simmer', 'onion, dashi, soy sauce, mirin, sugar, ?sake'],
+    ['Add', 'beef', 'sliced very thin'],
+    ['Serve', 'rice, ?spring onion, ?egg, ?pickled ginger, ?sesame seeds, ?shichimi togarashi'],
+  ], { sub: 'Beef and onion rice bowl', country: 'Japan' }),
+  card('oyakodon', 'Oyakodon', 'meat', [
+    ['Simmer', 'onion, dashi, soy sauce, mirin, ?sugar, ?sake'],
+    ['Add', 'chicken', 'until cooked through'],
+    ['Pour over', 'eggs', 'barely beaten, in two goes, until just set'],
+    ['Serve', 'rice, ?spring onion, ?shichimi togarashi'],
+  ], { sub: 'Chicken and egg rice bowl', country: 'Japan' }),
 ]

@@ -43,4 +43,9 @@ export const RECIPES = {
   'dakgalbi': [['Korean Bapsang', 'https://koreanbapsang.com/dak-galbi/'], ['My Korean Kitchen', 'https://mykoreankitchen.com/dak-galbi/'], ['Maangchi', 'https://www.maangchi.com/recipe/dakgalbi']],
   'tteokbokki': [['Maangchi', 'https://www.maangchi.com/recipe/tteokbokki'], ['Beyond Kimchee', 'https://www.beyondkimchee.com/spicy-korean-rice-cakes/'], ['Tasting Table', 'https://www.tastingtable.com/1020400/spicy-tteokbokki-recipe/']],
   'japchae': [['Maangchi', 'https://maangchi.com/recipe/japchae'], ['RecipeTin Eats', R + 'japchae'], ["Omnivore's Cookbook", 'https://omnivorescookbook.com/japchae/']],
+  'sundubu-jjigae': [['Korean Bapsang', 'https://www.koreanbapsang.com/wprm_print/7827'], ['Beyond Kimchee', 'https://www.beyondkimchee.com/korean-soft-tofu-clam-stew'], ['Maangchi', 'https://www.maangchi.com/recipe/sundubu-jjigae']],
+  'japanese-curry': [['Food Network', 'https://www.foodnetwork.com/recipes/homemade-japanese-curry-11490587'], ['Hot Thai Kitchen', 'https://hot-thai-kitchen.com/japanese-curry/print/7856'], ['MasterClass', 'https://www.masterclass.com/articles/japanese-curry-recipe']],
+  'teriyaki-chicken': [['RecipeTin Japan', 'https://japan.recipetineats.com/teriyaki-chicken/'], ['Just One Cookbook', 'https://www.justonecookbook.com/recipes/chicken-teriyaki/'], ['Nippon.com', 'https://www.nippon.com/en/articles/-/12771']],
+  'gyudon': [['Just One Cookbook', 'https://www.justonecookbook.com/gyudon'], ['Tasting Table', 'https://tastingtable.com/1219115/gyudon-beef-rice-bowl-recipe'], ['The Woks of Life', 'https://thewoksoflife.com/2016/02/gyudon-recipe-beef-rice/']],
+  'oyakodon': [['Just One Cookbook', 'https://www.justonecookbook.com/oyakodon/'], ['MasterClass', 'https://www.masterclass.com/articles/oyakodon-recipe'], ['UCLA Health', 'https://uclahealth.org/simms-mann-center/recipes/japanese-chicken-and-egg-rice-bowl-oyakodon']],
 }
