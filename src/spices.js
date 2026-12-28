@@ -24,6 +24,7 @@ export const SPICES = {
   'curry powder': ['#d19a2a', 'powder'],
   'cayenne': ['#c4401f', 'powder'],
   'shichimi togarashi': ['#c4562a', 'powder'],
+  'ras el hanout': ['#a5622f', 'powder'],
   'black pepper': ['#4a423d', 'powder'],
   'gochugaru': ['#c93a22', 'powder'],
   'chilli flakes': ['#b5301c', 'powder'],
@@ -101,6 +102,9 @@ export const PANTRY = {
   'Thai basil': ['#3f7a3c', 'leaf'],
   'garlic chives': ['#4f8f3a', 'stick'],
   'lime juice': ['#d3e08a', 'sauce'],
+  'Vietnamese mint': ['#6a8f45', 'leaf'],
+  'shallots or onion': ['#b8647f', 'chunk'],
+  'nuoc cham': ['#d79a4a', 'sauce'],
   'rice wine': ['#e6d6a4', 'sauce'],
   'sesame seeds': ['#ecdfba', 'seed'],
   'pear': ['#e6e0a0', 'chunk'],
@@ -120,6 +124,7 @@ export function canonical(text) {
   if (/hot chilli powder/.test(text)) return 'chilli powder'
   if (/green chillies/.test(text)) return 'green chillies'
   if (/^dried .*chill/.test(text)) return 'dried red chillies'
+  if (text === 'ground ginger') return 'dry ginger powder'
   if (/^turmeric/.test(text)) return 'turmeric'
   if (/^cinnamon/.test(text)) return 'cinnamon'
   throw new Error(`"${text}" is not in SPICES or PANTRY (spices.js) or OTHER (cards.js)`)

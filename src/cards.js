@@ -23,6 +23,7 @@ export const OTHER = new Set([
   'eggs', 'egg', 'rice', 'courgette', 'prawns and clams', 'apple', 'flour', 'tomato paste', 'pickled ginger',
   'noodles', 'sweetcorn', 'nori', 'bean sprouts', 'chashu pork', 'shirataki noodles', 'green beans or mangetout', 'pork belly',
   'sugar or honey', 'leafy greens', 'Thai aubergines', 'bamboo shoots', 'lime zest', 'lime', 'palm sugar', 'fried shallots', 'prawns', 'prawn shells', 'rice noodles',
+  'tofu puffs', 'peanuts or peanut butter', 'beef bones', 'stewing beef', 'raw steak', 'lamb', 'prunes', 'almonds',
   'pork mince', 'pork', 'tofu', 'cornflour', 'leftover marinade', 'desiccated coconut', 'candlenuts',
   'whole black urad dal', 'soaked chana dal',
 ])
@@ -326,4 +327,28 @@ export const CARDS = [
     ['Simmer', 'mushrooms, prawns, ?nam prik pao, ?tomato, ?onion, ?spring onion'],
     ['Season', 'fish sauce, lime juice, fresh red chillies, ?sugar, ?fresh coriander', 'lime juice last'],
   ], { sub: 'Hot and sour prawn soup', country: 'Thailand', note: 'Nam prik pao is roasted chilli paste.' }),
+  card('laksa', 'Curry laksa', 'fish', [
+    ['Paste', 'shallots, garlic, lemongrass, dried red chillies, turmeric, candlenuts, shrimp paste, ?galangal, ?dried shrimp, ?coriander powder', 'blend, then fry until the oil separates'],
+    ['Broth', 'coconut milk, stock, sugar, ?fish sauce, ?lime leaves, ?tamarind'],
+    ['Serve', 'rice noodles, prawns, bean sprouts, Vietnamese mint, ?tofu puffs, ?boiled eggs, ?lime'],
+  ], { sub: 'Laksa lemak', country: 'Malaysia', note: 'Vietnamese mint is also sold as laksa leaf.' }),
+  card('satay', 'Chicken satay', 'meat', [
+    ['Marinade', 'chicken, shallots, lemongrass, turmeric, sugar, ?garlic, ?soy sauce, ?coriander powder, ?cumin powder, ?galangal', 'a few hours, then skewer and grill'],
+    ['Peanut sauce', 'shallots or onion, garlic, lemongrass, dried red chillies, peanuts or peanut butter, sugar, ?galangal, ?tamarind', 'fry the paste before adding the peanuts'],
+  ], { sub: 'Satay ayam', country: 'Malaysia' }),
+  card('pho', 'Beef pho', 'meat', [
+    ['Char', 'onion, ginger', 'until black, then peel'],
+    ['Simmer', 'beef bones, star anise, cloves, cinnamon stick, ?stewing beef, ?spring onion, ?coriander seeds, ?fennel seeds, ?black cardamom', '3 to 4 hours or more'],
+    ['Season', 'fish sauce, sugar', 'rock sugar if you have it'],
+    ['Serve', 'rice noodles, raw steak, onion, spring onion, ?Thai basil, ?fresh coriander, ?bean sprouts, ?fresh red chillies, ?lime'],
+  ], { sub: 'Pho bo', country: 'Vietnam', note: 'Slice the steak paper-thin; the boiling broth cooks it.' }),
+  card('lemongrass-pork', 'Lemongrass pork', 'meat', [
+    ['Marinade', 'pork, lemongrass, shallots, garlic, sugar, fish sauce, ?soy sauce, ?black pepper, ?lime juice', '30 minutes to overnight'],
+    ['Serve', '?rice, ?nuoc cham', 'after grilling hot, until charred'],
+  ], { sub: 'Thit heo nuong xa', country: 'Vietnam', note: 'Nuoc cham is a dip of fish sauce, lime, sugar and chilli.' }),
+  card('lamb-tagine', 'Lamb tagine with prunes', 'meat', [
+    ['Simmer', 'lamb, onion, ground ginger, saffron, ?cinnamon, ?ras el hanout, ?turmeric, ?cumin powder, ?nutmeg, ?garlic', '1½ to 3 hours'],
+    ['Add', 'prunes, ?honey', 'near the end'],
+    ['Finish', 'almonds, ?sesame seeds, ?fresh coriander', 'toast the almonds and seeds'],
+  ], { country: 'Morocco' }),
 ]
