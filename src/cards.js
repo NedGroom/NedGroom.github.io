@@ -21,6 +21,7 @@ export const OTHER = new Set([
   'chickpeas', 'kidney beans', 'toor dal', 'toor or moong dal', 'moong dal', 'red lentils',
   'beef', 'chicken', 'fish cakes', 'boiled eggs', 'egg strips', 'cheese', 'sweet potato', 'sweet potato noodles', 'red pepper',
   'eggs', 'egg', 'rice', 'courgette', 'prawns and clams', 'apple', 'flour', 'tomato paste', 'pickled ginger',
+  'noodles', 'sweetcorn', 'nori', 'bean sprouts', 'chashu pork', 'shirataki noodles', 'green beans or mangetout', 'pork belly',
   'pork mince', 'pork', 'tofu', 'cornflour', 'leftover marinade', 'desiccated coconut', 'candlenuts', 'fish sauce',
   'whole black urad dal', 'soaked chana dal',
 ])
@@ -267,4 +268,33 @@ export const CARDS = [
     ['Pour over', 'eggs', 'barely beaten, in two goes, until just set'],
     ['Serve', 'rice, ?spring onion, ?shichimi togarashi'],
   ], { sub: 'Chicken and egg rice bowl', country: 'Japan' }),
+  card('miso-ramen', 'Miso ramen', 'meat', [
+    ['Fry', 'garlic, ginger, ?shallots, ?pork mince, ?sesame oil'],
+    ['Season', 'miso, doubanjiang, sugar, ?sesame seeds, ?white pepper'],
+    ['Simmer', 'stock, sake, ?mirin, ?soy sauce'],
+    ['Serve', 'noodles, spring onion, ?sweetcorn, ?boiled eggs, ?nori, ?bean sprouts, ?chashu pork'],
+  ], { country: 'Japan', note: 'Or mix the seasoning in the bowl and pour the hot stock over it.' }),
+  card('nikujaga', 'Nikujaga', 'meat', [
+    ['Fry', 'beef, onion, potato, carrot, ?mushrooms'],
+    ['Simmer', 'dashi, sake, sugar, soy sauce, shirataki noodles, ?mirin', 'until the potatoes are soft'],
+    ['Finish', 'green beans or mangetout'],
+  ], { sub: 'Meat and potato stew', country: 'Japan' }),
+  card('shogayaki', 'Shogayaki', 'meat', [
+    ['Season', 'pork, ?ginger, ?sake, ?flour', 'sliced thin; 5 to 10 minutes'],
+    ['Fry', 'pork, ?onion', 'until golden'],
+    ['Glaze', 'soy sauce, mirin, sake, sugar, ginger, ?black pepper'],
+    ['Serve', '?cabbage, ?shichimi togarashi', 'cabbage raw and shredded'],
+  ], { sub: 'Ginger pork', country: 'Japan' }),
+  card('kung-pao', 'Kung pao chicken', 'meat', [
+    ['Marinade', 'chicken, cornflour, ?soy sauce, ?Shaoxing wine, ?sesame oil'],
+    ['Sizzle', 'dried red chillies, Sichuan peppercorns', 'darken, do not burn'],
+    ['Stir-fry', 'chicken, garlic, ginger, spring onion'],
+    ['Sauce', 'black vinegar, soy sauce, dark soy sauce, sugar, ?sesame oil, ?Shaoxing wine, ?cornflour, ?stock'],
+    ['Finish', 'peanuts'],
+  ], { sub: 'Gong bao ji ding', country: 'China' }),
+  card('red-braised-pork', 'Red-braised pork', 'meat', [
+    ['Blanch', 'pork belly, ?ginger, ?spring onion', 'about 5 minutes, then rinse'],
+    ['Caramelise', 'sugar', 'then brown the pork in it'],
+    ['Braise', 'Shaoxing wine, soy sauce, dark soy sauce, ginger, star anise, ?spring onion, ?garlic, ?bay leaf, ?cinnamon stick', '1 to 1½ hours'],
+  ], { sub: 'Hong shao rou', country: 'China', note: 'Some cooks skip the caramel and add the sugar at the end.' }),
 ]
