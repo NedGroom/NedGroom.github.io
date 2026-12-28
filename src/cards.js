@@ -25,6 +25,7 @@ export const OTHER = new Set([
   'sugar or honey', 'leafy greens', 'Thai aubergines', 'bamboo shoots', 'lime zest', 'lime', 'palm sugar', 'fried shallots', 'prawns', 'prawn shells', 'rice noodles',
   'tofu puffs', 'peanuts or peanut butter', 'beef bones', 'stewing beef', 'raw steak', 'lamb', 'prunes', 'almonds',
   'vermicelli or rice', 'lentils', 'celery', 'boiled egg', 'plantain', 'corn tortilla', 'bread', 'pumpkin seeds', 'Mexican chocolate', 'tomatillo', 'banana leaf', 'pickled red onion', 'corn tortillas', 'honey wine or red wine',
+  'pineapple', 'flatbread', 'lettuce', 'cucumber', 'yogurt sauce', 'salsa', 'lamb or beef', 'kidney beans or black-eyed beans', 'leek', 'lemon or lime juice', 'macaroni', 'vermicelli', 'goat', 'almonds or hazelnuts', 'rabbit', 'green beans', 'butter beans', 'paella rice', 'snails', 'olive oil',
   'pork mince', 'pork', 'tofu', 'cornflour', 'leftover marinade', 'desiccated coconut', 'candlenuts',
   'whole black urad dal', 'soaked chana dal',
 ])
@@ -311,8 +312,8 @@ export const CARDS = [
     ['Finish', 'Thai basil, ?fresh red chillies, ?fresh coriander'],
   ], { sub: 'Gaeng keow wan', country: 'Thailand' }),
   card('massaman', 'Massaman curry', 'meat', [
-    ['Toast', 'cumin seeds, coriander seeds, cloves, green cardamom, cinnamon stick, nutmeg', 'then grind'],
-    ['Paste', 'shallots, garlic, lemongrass, galangal, ?dried red chillies, ?shrimp paste', 'blend with the spices, then fry'],
+    ['Toast', 'cumin seeds, coriander seeds, cloves, green cardamom, cinnamon stick, ?nutmeg', 'then grind'],
+    ['Paste', 'dried red chillies, shallots, garlic, lemongrass, ?galangal, ?shrimp paste', 'blend with the spices, then fry'],
     ['Simmer', 'beef, coconut milk, potato, fish sauce, tamarind, sugar, ?cinnamon stick, ?star anise, ?bay leaf'],
     ['Finish', 'peanuts, ?fried shallots'],
   ], { country: 'Thailand', note: 'The beef needs 1½ to 2 hours; the potatoes go in near the end.' }),
@@ -352,9 +353,9 @@ export const CARDS = [
     ['Add', 'prunes, ?honey', 'near the end'],
     ['Finish', 'almonds, ?sesame seeds, ?fresh coriander', 'toast the almonds and seeds'],
   ], { country: 'Morocco' }),
-  card('harira', 'Harira', 'meat', [
-    ['Brown', 'lamb'],
-    ['Simmer', 'onion, tomato, tomato paste, chickpeas, lentils, celery, parsley, fresh coriander, ground ginger, turmeric, black pepper, ?cinnamon, ?cumin powder, ?smen, ?stock', '1 to 2½ hours'],
+  card('harira', 'Harira', 'any', [
+    ['Brown', '?lamb'],
+    ['Simmer', 'onion, tomato, tomato paste, chickpeas, lentils, celery, fresh coriander, ground ginger, turmeric, black pepper, ?parsley, ?cinnamon, ?cumin powder, ?smen, ?stock', '1 to 2½ hours'],
     ['Thicken', 'vermicelli or rice, ?flour', 'flour mixed with water'],
     ['Serve', '?lemon'],
   ], { sub: 'Tomato, lentil and chickpea soup', country: 'Morocco', note: 'Smen is aged salted butter.' }),
@@ -382,4 +383,53 @@ export const CARDS = [
     ['Wrap and bake', '?banana leaf, ?bay leaf', '2½ to 4 hours, then shred'],
     ['Serve', 'corn tortillas, pickled red onion, lime, ?fresh coriander'],
   ], { sub: 'Slow-cooked achiote pork', country: 'Mexico', note: 'Orange and lime stand in for bitter orange.' }),
+  card('al-pastor', 'Tacos al pastor', 'meat', [
+    ['Marinade', 'pork, guajillo chillies, achiote paste, garlic, onion, Mexican oregano, cumin powder, ?ancho chillies, ?vinegar, ?sugar, ?cinnamon, ?black pepper, ?orange and lime juice', 'a few hours to 2 days'],
+    ['Grill', 'pork, pineapple', 'very hot, then slice'],
+    ['Serve', 'corn tortillas, ?onion, ?fresh coriander, ?lime, ?salsa'],
+  ], { country: 'Mexico', note: 'Soak the dried chillies in hot water before blending. Pineapple can go in the marinade too.' }),
+  card('shawarma', 'Chicken shawarma', 'meat', [
+    ['Marinade', 'chicken, garlic, lemon, cumin powder, coriander powder, cardamom powder, paprika, ?cinnamon, ?turmeric, ?black pepper, ?cayenne, ?allspice, ?yogurt', '30 minutes to overnight'],
+    ['Grill or bake', 'chicken', 'until charred, then slice'],
+    ['Serve', 'flatbread, tomato, ?yogurt sauce, ?lettuce, ?onion, ?cucumber'],
+  ], { country: 'Middle East' }),
+  card('ghormeh-sabzi', 'Ghormeh sabzi', 'meat', [
+    ['Brown', 'onion, lamb or beef, turmeric, black pepper, ?garlic'],
+    ['Fry the herbs', 'parsley, fresh coriander, spring onion, dried fenugreek leaves, ?leek', 'until dark'],
+    ['Simmer', 'dried limes, kidney beans or black-eyed beans, ?saffron', 'about 2 hours'],
+    ['Finish', 'lemon or lime juice'],
+  ], { sub: 'Herb stew with dried limes', country: 'Iran', note: 'Pierce the dried limes first.' }),
+  card('koshari', 'Koshari', 'veg', [
+    ['Base', 'rice, lentils, chickpeas, vermicelli, ?macaroni', 'fry the vermicelli first'],
+    ['Tomato sauce', 'tomato, vinegar, cumin powder, ?garlic, ?tomato paste, ?coriander powder'],
+    ['Garlic vinegar', 'garlic, vinegar, ?cumin powder, ?coriander powder'],
+    ['Top', 'fried onions, ?chilli flakes, ?parsley'],
+  ], { sub: 'Rice, lentils and pasta', country: 'Egypt' }),
+  card('jerk-chicken', 'Jerk chicken', 'meat', [
+    ['Marinade', 'chicken, scotch bonnet chillies, allspice, thyme, spring onion, garlic, soy sauce, ?ginger, ?sugar or honey, ?black pepper, ?onion, ?lime juice, ?nutmeg, ?five-spice', 'blend; 3 hours to overnight'],
+    ['Grill', 'chicken', 'until charred and cooked through'],
+    ['Serve', 'lime'],
+  ], { country: 'Jamaica', note: 'Habaneros work too. Wear gloves for either.' }),
+  card('curry-goat', 'Curry goat', 'meat', [
+    ['Marinate', 'goat, curry powder, allspice, ?turmeric, ?black pepper, ?ginger', '1 hour to overnight'],
+    ['Fry', 'onion, garlic, ?tomato paste', 'then brown the goat'],
+    ['Simmer', 'thyme, spring onion, ?coconut milk', 'about 2 hours'],
+    ['Add late', 'potato, scotch bonnet chillies, ?carrot', 'keep the chilli whole'],
+  ], { country: 'Jamaica', note: 'Jamaican curry powder if you can get it. Mutton works too.' }),
+  card('romesco', 'Romesco', 'veg', [
+    ['Soak', '?ñora peppers', 'or ancho chillies'],
+    ['Roast or fry', 'tomato, garlic, ?red pepper, ?bread'],
+    ['Blend', 'almonds or hazelnuts, vinegar, olive oil, ?smoked paprika, ?chilli flakes', 'toast the nuts; oil last'],
+  ], { sub: 'Pepper and nut sauce', country: 'Spain', note: 'Sherry vinegar is the usual one. Serve with fish or grilled leeks.' }),
+  card('paella', 'Paella valenciana', 'meat', [
+    ['Brown', 'chicken, rabbit'],
+    ['Fry', 'green beans, tomato, ?sweet paprika, ?garlic, ?onion'],
+    ['Simmer', 'saffron, butter beans, rosemary, ?stock, ?snails'],
+    ['Add', 'paella rice', 'spread it out, then do not stir'],
+  ], { country: 'Spain', note: 'A little extra heat at the end crisps the base.' }),
+  card('spinach-chickpeas', 'Spinach and chickpeas', 'veg', [
+    ['Fry', 'garlic, cumin powder, smoked paprika, black pepper, ?bread, ?cayenne, ?almonds', 'brown the bread first'],
+    ['Blend', '?vinegar', 'to a paste with the bread and garlic'],
+    ['Simmer', 'chickpeas, spinach, ?tomato', 'wilt the spinach first'],
+  ], { sub: 'Espinacas con garbanzos', country: 'Spain' }),
 ]

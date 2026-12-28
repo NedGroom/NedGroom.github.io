@@ -35,6 +35,10 @@ export const SPICES = {
   'mulato chillies': ['#3f211a', 'chilli'],
   'pasilla chillies': ['#2f1c1a', 'chilli'],
   'guajillo chillies': ['#a3281a', 'chilli'],
+  'ñora peppers': ['#8c1f18', 'chilli'],
+  'dried limes': ['#7a5a37', 'ball'],
+  'scotch bonnet chillies': ['#e8902a', 'chilli'],
+  'rosemary': ['#5c6f45', 'thread'],
   'black pepper': ['#4a423d', 'powder'],
   'gochugaru': ['#c93a22', 'powder'],
   'chilli flakes': ['#b5301c', 'powder'],
@@ -139,6 +143,8 @@ export function canonical(text) {
   if (/green chillies/.test(text)) return 'green chillies'
   if (/^dried .*chill/.test(text)) return 'dried red chillies'
   if (text === 'ground ginger') return 'dry ginger powder'
+  if (/^(smoked|sweet) paprika$/.test(text)) return 'paprika'
+  if (text === 'dried fenugreek leaves') return 'kasuri methi'
   if (/^turmeric/.test(text)) return 'turmeric'
   if (/^cinnamon/.test(text)) return 'cinnamon'
   throw new Error(`"${text}" is not in SPICES or PANTRY (spices.js) or OTHER (cards.js)`)
