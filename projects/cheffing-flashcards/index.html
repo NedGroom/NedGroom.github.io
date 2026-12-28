@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-GB" class="flashcards">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheffing flashcards | Ned Groom</title>
+<meta name="description" content="Mockups of 31 flashcards showing which spices go into each curry and dal.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="module" src="/src/flashcards.js"></script>
+</head>
+<body>
+<!--header-->
+<main id="main">
+<div class="deck-intro">
+<h1>Cheffing flashcards</h1>
+<p class="lead">Which spices go into a dish, and when. A dashed rim means the spice is optional. Turn a card over for the list, and press the heart to keep it as a favourite.</p>
+</div>
+<div class="bar">
+<div class="row">
+<fieldset><legend>View</legend>
+<label><input type="radio" name="view" value="down"><span>Scroll down</span></label>
+<label><input type="radio" name="view" value="across"><span>Scroll across</span></label>
+<label><input type="radio" name="view" value="single"><span>One at a time</span></label></fieldset>
+<fieldset><legend>Side</legend>
+<label><input type="radio" name="side" value="front"><span>Fronts</span></label>
+<label><input type="radio" name="side" value="back"><span>Spice lists</span></label></fieldset>
+<button class="favs push" id="only-favs" type="button" aria-pressed="false" title="Show only favourites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3 15 3 8.8A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 9 2.2C21 15 12 20.5 12 20.5Z"/></svg><span aria-live="polite"><span id="fav-count">0</span> <span id="fav-word">favourites</span></span></button>
+</div>
+<div class="row"><fieldset id="kinds"><legend>Type</legend></fieldset></div>
+<div class="row">
+<label class="field">Contains <select id="spice"><option value="">any spice</option></select></label>
+<label class="field">Sort <select id="sort"><option value="menu">Menu order</option><option value="az">A to Z</option><option value="few">Fewest spices</option><option value="many">Most spices</option><option value="favs">Favourites first</option></select></label>
+<label class="field">Find <input id="text" type="search" placeholder="Dish name"></label>
+<span class="push" id="showing" role="status"></span>
+</div>
+</div>
+<div class="stepper" id="stepper" hidden>
+<button id="prev" type="button" aria-label="Previous card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<output id="position"></output>
+<button id="next" type="button" aria-label="Next card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<ul class="deck" id="deck" aria-label="Flashcards"></ul>
+<div class="empty" id="empty" hidden><p id="empty-text"></p><button class="plain" id="reset" type="button">Show all cards</button></div>
+</main>
+</body>
+</html>

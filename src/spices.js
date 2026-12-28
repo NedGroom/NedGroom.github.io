@@ -1,0 +1,162 @@
+// What each spice looks like: [colour, shape]. Drawn in the tins and used as
+// the coloured dot beside each spice on the back of a card.
+export const SPICES = {
+  'Kashmiri chilli powder': ['#b3261a', 'powder'],
+  'chilli powder': ['#c93a1c', 'powder'],
+  'paprika': ['#c8502a', 'powder'],
+  'turmeric': ['#eba90f', 'powder'],
+  'coriander powder': ['#b59055', 'powder'],
+  'cumin powder': ['#8a6236', 'powder'],
+  'garam masala': ['#6b4226', 'powder'],
+  'white pepper': ['#dcd0b6', 'powder'],
+  'cardamom powder': ['#c5c293', 'powder'],
+  'asafoetida': ['#e5c670', 'powder'],
+  'fennel powder': ['#b3ae68', 'powder'],
+  'dry ginger powder': ['#dcc38e', 'powder'],
+  'fenugreek powder': ['#cb9c38', 'powder'],
+  'anardana powder': ['#7a1f33', 'powder'],
+  'amchur': ['#cdb07a', 'powder'],
+  'saffron': ['#d9480f', 'thread'],
+  'kasuri methi': ['#6f7a3a', 'thread'],
+  'cumin seeds': ['#96703f', 'seed'],
+  'fennel seeds': ['#a3ae5e', 'seed'],
+  'coriander seeds': ['#c9a766', 'ball'],
+  'black peppercorns': ['#35302e', 'ball'],
+  'mustard seeds': ['#4d3522', 'ball'],
+  'fenugreek seeds': ['#c58f2c', 'ball'],
+  'nigella seeds': ['#1f1c22', 'seed'],
+  'poppy seeds': ['#e4dac2', 'ball'],
+  'chana dal': ['#e2b24a', 'ball'],
+  'urad dal': ['#ebe1c6', 'ball'],
+  'green cardamom': ['#9db36a', 'pod'],
+  'black cardamom': ['#4a3024', 'pod'],
+  'cloves': ['#54301f', 'clove'],
+  'cinnamon': ['#a05f30', 'stick'],
+  'bay leaf': ['#7f9058', 'leaf'],
+  'curry leaves': ['#3f7036', 'leaf'],
+  'dried red chillies': ['#9a1f17', 'chilli'],
+  'green chillies': ['#5d9b35', 'chilli'],
+  'star anise': ['#7a3b1e', 'star'],
+  'stone flower': ['#67645e', 'thread'],
+}
+
+// Card wording to the spice it means.
+export function canonical(text) {
+  if (SPICES[text]) return text
+  if (/pinch of turmeric/.test(text)) return 'turmeric'
+  if (/^Kashmiri chilli powder/.test(text)) return 'Kashmiri chilli powder'
+  if (/hot chilli powder/.test(text)) return 'chilli powder'
+  if (/green chillies/.test(text)) return 'green chillies'
+  if (/^dried .*chill/.test(text)) return 'dried red chillies'
+  if (/^cinnamon/.test(text)) return 'cinnamon'
+  if (/^mustard seeds/.test(text)) return 'mustard seeds'
+  throw new Error(`No spice called "${text}" in src/spices.js`)
+}
+
+// Unique spices on a card, required ones first: [{ name, optional }]
+export function spicesOf(card) {
+  const seen = new Map()
+  for (const pick of [1, 2])
+    for (const stage of card.stages)
+      for (const text of stage[pick] ?? []) {
+        const name = canonical(text)
+        if (!seen.has(name)) seen.set(name, { name, optional: pick === 2 })
+      }
+  return [...seen.values()]
+}
+
+const slug = (s) => 'sp-' + s.toLowerCase().replace(/\W+/g, '-')
+
+function shade(hex, amount) {
+  const target = amount > 0 ? 255 : 0
+  const a = Math.abs(amount)
+  return '#' + [1, 3, 5].map((i) => {
+    const v = parseInt(hex.slice(i, i + 2), 16)
+    return Math.round(v + (target - v) * a).toString(16).padStart(2, '0')
+  }).join('')
+}
+
+function random(seed) {
+  let s = [...seed].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7)
+  return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32)
+}
+
+const GLYPH = {
+  seed: [80, (c) => `<ellipse rx="11" ry="3.8" fill="${c}"/>`],
+  ball: [85, (c) => `<circle r="7.5" fill="${c}"/>`],
+  thread: [75, (c) => `<path d="M-11 0q6-7 11 0t11-1" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`],
+  pod: [26, (c, d) => `<path d="M-19 0Q0-17 19 0Q0 17-19 0Z" fill="${c}"/><path d="M-15 0H15M-10-4Q0-9 10-4" stroke="${d}" fill="none" stroke-width="1.6"/>`],
+  clove: [32, (c, d) => `<path d="M-15 0H9" stroke="${c}" stroke-width="5" stroke-linecap="round"/><circle cx="12" r="6" fill="${d}"/>`],
+  stick: [13, (c, d) => `<rect x="-36" y="-8" width="72" height="16" rx="4" fill="${c}"/><path d="M-33 0H33" stroke="${d}" stroke-width="3"/>`],
+  leaf: [17, (c, d) => `<path d="M-30 0Q0-20 30 0Q0 20-30 0Z" fill="${c}"/><path d="M-28 0H26" stroke="${d}" stroke-width="2"/>`],
+  chilli: [14, (c, d) => `<path d="M-30-5Q0-14 34 9Q2 12-30 5Z" fill="${c}"/><path d="M-30 0L-39-4" stroke="${d}" stroke-width="4" stroke-linecap="round"/>`],
+  star: [9, (c, d) => [0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<ellipse cx="13" rx="13" ry="5" fill="${c}" transform="rotate(${a})"/>`).join('') + `<circle r="5" fill="${d}"/>`],
+}
+
+function bowlContents(name) {
+  const [colour, shape] = SPICES[name]
+  const rnd = random(name)
+  let out = `<circle r="100" fill="${shape === 'powder' ? colour : shade(colour, -0.4)}"/>`
+  if (shape === 'powder') {
+    out += `<path d="M-100 0A100 100 0 0 0 100 0Q60 58 0 58T-100 0Z" fill="${shade(colour, -0.16)}"/>`
+    out += `<ellipse cx="-20" cy="-24" rx="50" ry="38" fill="${shade(colour, 0.13)}"/>`
+    for (let i = 0; i < 34; i++) {
+      const a = rnd() * 6.283, r = Math.sqrt(rnd()) * 90
+      out += `<circle cx="${(Math.cos(a) * r).toFixed(0)}" cy="${(Math.sin(a) * r).toFixed(0)}" r="2.4" fill="${shade(colour, rnd() > 0.5 ? 0.3 : -0.3)}"/>`
+    }
+    return out
+  }
+  const [count, draw] = GLYPH[shape]
+  for (let i = 0; i < count; i++) {
+    // Sunflower spacing fills the bowl evenly; the angle and shade are random.
+    const r = Math.sqrt((i + 0.5) / count) * 96, a = i * 2.39996
+    const tone = shade(colour, rnd() * 0.32 - 0.12)
+    out += `<g transform="translate(${(Math.cos(a) * r).toFixed(0)} ${(Math.sin(a) * r).toFixed(0)}) rotate(${(rnd() * 360).toFixed(0)})">${draw(tone, shade(colour, -0.35))}</g>`
+  }
+  return out
+}
+
+// Hidden drawings of every spice, reused by all the tins on the page.
+export function installSpices() {
+  const defs = Object.keys(SPICES)
+    .map((n) => `<symbol id="${slug(n)}" viewBox="-100 -100 200 200"><g clip-path="url(#bowl)">${bowlContents(n)}</g></symbol>`)
+    .join('')
+  document.body.insertAdjacentHTML('beforeend',
+    `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="bowl"><circle r="99"/></clipPath>${defs}</defs></svg>`)
+}
+
+// Largest equal bowls that fit in a round tin: an outer ring plus an inner group.
+function layout(n) {
+  let best = { r: 0 }
+  for (let inner = 0; inner <= 5 && inner < n; inner++) {
+    const outer = n - inner
+    const s = outer === 1 ? Infinity : Math.sin(Math.PI / outer)
+    let r = outer === 1 ? 1 : s / (1 + s)
+    if (inner === 1) r = Math.min(r, 1 / 3)
+    if (inner > 1) r = Math.min(r, 1 / (3 + 1 / Math.sin(Math.PI / inner)))
+    if (r > best.r) best = { r, inner, outer }
+  }
+  const { r, inner, outer } = best
+  const ring = (count, d, turn) => Array.from({ length: count }, (_, i) => {
+    const a = (i / count) * 2 * Math.PI - Math.PI / 2 + turn
+    return [Math.cos(a) * d, Math.sin(a) * d]
+  })
+  return { r, spots: [
+    ...ring(outer, outer === 1 ? 0 : 1 - r, 0),
+    ...(inner === 1 ? [[0, 0]] : ring(inner, inner ? r / Math.sin(Math.PI / inner) : 0, Math.PI / outer)),
+  ] }
+}
+
+// A masala dabba holding the given spices. Optional spices get a dashed rim.
+export function tin(spices, label) {
+  const { r, spots } = layout(spices.length)
+  const R = 182, rad = r * R * 0.95
+  const bowls = spices.map((s, i) => {
+    const [x, y] = spots[i].map((v) => 200 + v * R)
+    const rim = s.optional
+      ? `<circle cx="${x}" cy="${y}" r="${rad - 2}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="7 6"/>`
+      : `<circle cx="${x}" cy="${y}" r="${rad - 2}" fill="none" stroke="#f7f9fa" stroke-width="4"/>`
+    return `<g><title>${s.name}${s.optional ? ' (optional)' : ''}</title><circle cx="${x}" cy="${y + 3}" r="${rad}" fill="#7d8a91"/><use href="#${slug(s.name)}" x="${x - rad}" y="${y - rad}" width="${rad * 2}" height="${rad * 2}"/>${rim}</g>`
+  }).join('')
+  return `<svg class="tin" viewBox="0 0 400 400" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}><circle cx="200" cy="200" r="198" fill="#8f9ba2"/><circle cx="200" cy="200" r="194" fill="#dde3e6"/><circle cx="200" cy="200" r="187" fill="#b4bfc5"/>${bowls}</svg>`
+}
