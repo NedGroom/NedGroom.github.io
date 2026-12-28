@@ -20,6 +20,10 @@ export const SPICES = {
   'amchur': ['#cdb07a', 'powder'],
   'mace': ['#c9722b', 'thread'],
   'nutmeg': ['#8b5e3c', 'powder'],
+  'five-spice': ['#8a4f24', 'powder'],
+  'gochugaru': ['#c93a22', 'powder'],
+  'chilli flakes': ['#b5301c', 'powder'],
+  'Sichuan peppercorns': ['#a3423a', 'ball'],
   'saffron': ['#d9480f', 'thread'],
   'kasuri methi': ['#6f7a3a', 'thread'],
   'cumin seeds': ['#96703f', 'seed'],
@@ -44,6 +48,36 @@ export const SPICES = {
   'stone flower': ['#67645e', 'thread'],
 }
 
+// Sauces, pastes and aromatics. Drawn on the fronts of dishes from outside India,
+// where these carry the flavour; on the back they are diamonds, not circles.
+export const PANTRY = {
+  'hoisin sauce': ['#5a2417', 'sauce'],
+  'soy sauce': ['#34180f', 'sauce'],
+  'oyster sauce': ['#4a2d1a', 'sauce'],
+  'Shaoxing wine': ['#b5712c', 'sauce'],
+  'honey': ['#e3a01f', 'sauce'],
+  'honey or brown sugar': ['#d08c1c', 'sauce'],
+  'sesame oil': ['#c08a34', 'sauce'],
+  'red fermented bean curd': ['#b23a30', 'chunk'],
+  'doubanjiang': ['#9c2a1a', 'sauce'],
+  'gochujang': ['#b5281c', 'sauce'],
+  'fermented black beans': ['#2a2326', 'ball'],
+  'kimchi': ['#d8552f', 'leaf'],
+  'kimchi brine': ['#dd6a3c', 'sauce'],
+  'stock': ['#d9b26c', 'sauce'],
+  'anchovy stock': ['#d9bd84', 'sauce'],
+  'coconut milk': ['#f2ede0', 'sauce'],
+  'tamarind': ['#6b3a1f', 'sauce'],
+  'garlic': ['#efe4c8', 'chunk'],
+  'ginger': ['#dcb964', 'chunk'],
+  'galangal': ['#d9a47c', 'chunk'],
+  'shallots': ['#b8647f', 'chunk'],
+  'lemongrass': ['#c3cd8a', 'stick'],
+  'lime leaves': ['#3f7d3f', 'leaf'],
+  'spring onion': ['#74ad4c', 'chunk'],
+  'tofu': ['#f3ecd8', 'chunk'],
+}
+
 // Card wording to the spice it means.
 export function canonical(text) {
   if (SPICES[text]) return text
@@ -53,13 +87,29 @@ export function canonical(text) {
   if (/green chillies/.test(text)) return 'green chillies'
   if (/^dried .*chill/.test(text)) return 'dried red chillies'
   if (/^cinnamon/.test(text)) return 'cinnamon'
-  throw new Error(`"${text}" is not in SPICES (spices.js) or OTHER (cards.js)`)
+  throw new Error(`"${text}" is not in SPICES or PANTRY (spices.js) or OTHER (cards.js)`)
+}
+
+export const isOther = (text) => OTHER.has(text) || text in PANTRY
+
+// What to draw on the front: spices, plus sauces and aromatics outside India.
+// Optional extras are left out once the tray holds 13 bowls.
+export function frontOf(card) {
+  if (card.country === 'India') return spicesOf(card)
+  const items = card.stages.flatMap((s) => s.items).filter((i) => i.text in PANTRY || !OTHER.has(i.text))
+  const seen = new Map()
+  for (const { text, optional } of [...items.filter((i) => !i.optional), ...items.filter((i) => i.optional)]) {
+    const name = text === 'honey or brown sugar' ? 'honey' : text in PANTRY ? text : canonical(text)
+    if (!seen.has(name)) seen.set(name, { name, optional })
+  }
+  const all = [...seen.values()]
+  return all.slice(0, Math.max(13, all.filter((i) => !i.optional).length))
 }
 
 // Unique spices on a card, required ones first: [{ name, optional }]
 export function spicesOf(card) {
   const seen = new Map()
-  const all = card.stages.flatMap((s) => s.items).filter((i) => !OTHER.has(i.text))
+  const all = card.stages.flatMap((s) => s.items).filter((i) => !isOther(i.text))
   for (const { text, optional } of [...all.filter((i) => !i.optional), ...all.filter((i) => i.optional)]) {
     const name = canonical(text)
     if (!seen.has(name)) seen.set(name, { name, optional })
@@ -92,11 +142,12 @@ const GLYPH = {
   stick: [13, (c, d) => `<rect x="-36" y="-8" width="72" height="16" rx="4" fill="${c}"/><path d="M-33 0H33" stroke="${d}" stroke-width="3"/>`],
   leaf: [17, (c, d) => `<path d="M-30 0Q0-20 30 0Q0 20-30 0Z" fill="${c}"/><path d="M-28 0H26" stroke="${d}" stroke-width="2"/>`],
   chilli: [14, (c, d) => `<path d="M-30-5Q0-14 34 9Q2 12-30 5Z" fill="${c}"/><path d="M-30 0L-39-4" stroke="${d}" stroke-width="4" stroke-linecap="round"/>`],
+  chunk: [30, (c, d) => `<rect x="-14" y="-12" width="28" height="24" rx="6" fill="${c}"/><path d="M-9 9H9" stroke="${d}" stroke-width="2" opacity=".4"/>`],
   star: [9, (c, d) => [0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<ellipse cx="13" rx="13" ry="5" fill="${c}" transform="rotate(${a})"/>`).join('') + `<circle r="5" fill="${d}"/>`],
 }
 
 function bowlContents(name) {
-  const [colour, shape] = SPICES[name]
+  const [colour, shape] = SPICES[name] ?? PANTRY[name]
   const rnd = random(name)
   let out = `<circle r="100" fill="${shape === 'powder' ? colour : shade(colour, -0.4)}"/>`
   if (shape === 'powder') {
@@ -108,6 +159,8 @@ function bowlContents(name) {
     }
     return out
   }
+  if (shape === 'sauce')
+    return `<circle r="100" fill="${shade(colour, -0.22)}"/><circle cy="5" r="90" fill="${colour}"/><path d="M-62-34A72 72 0 0 1-8-68" fill="none" stroke="${shade(colour, 0.5)}" stroke-width="11" stroke-linecap="round"/><circle cx="18" cy="-64" r="6" fill="${shade(colour, 0.5)}"/>`
   const [count, draw] = GLYPH[shape]
   for (let i = 0; i < count; i++) {
     // Sunflower spacing fills the bowl evenly; the angle and shade are random.
@@ -120,7 +173,7 @@ function bowlContents(name) {
 
 // Hidden drawings of every spice, reused by all the tins on the page.
 export function installSpices() {
-  const defs = Object.keys(SPICES)
+  const defs = [...Object.keys(SPICES), ...Object.keys(PANTRY)]
     .map((n) => `<symbol id="${slug(n)}" viewBox="-100 -100 200 200"><g clip-path="url(#bowl)">${bowlContents(n)}</g></symbol>`)
     .join('')
   document.body.insertAdjacentHTML('beforeend',
@@ -150,7 +203,8 @@ function layout(n) {
 }
 
 // A masala dabba holding the given spices. Optional spices get a dashed rim.
-export function tin(spices, label) {
+export function tin(spices, label, wood = false) {
+  const [edge, rim, base, shadow] = wood ? ['#5e3a1f', '#a9713f', '#8a5a30', '#4d2f18'] : ['#8f9ba2', '#dde3e6', '#b4bfc5', '#7d8a91']
   const { r, spots } = layout(spices.length)
   const R = 182, rad = r * R * 0.95
   const bowls = spices.map((s, i) => {
@@ -158,7 +212,7 @@ export function tin(spices, label) {
     const rim = s.optional
       ? `<circle cx="${x}" cy="${y}" r="${rad - 2}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="7 6"/>`
       : `<circle cx="${x}" cy="${y}" r="${rad - 2}" fill="none" stroke="#f7f9fa" stroke-width="4"/>`
-    return `<g><title>${s.name}${s.optional ? ' (optional)' : ''}</title><circle cx="${x}" cy="${y + 3}" r="${rad}" fill="#7d8a91"/><use href="#${slug(s.name)}" x="${x - rad}" y="${y - rad}" width="${rad * 2}" height="${rad * 2}"/>${rim}</g>`
+    return `<g><title>${s.name}${s.optional ? ' (optional)' : ''}</title><circle cx="${x}" cy="${y + 3}" r="${rad}" fill="${shadow}"/><use href="#${slug(s.name)}" x="${x - rad}" y="${y - rad}" width="${rad * 2}" height="${rad * 2}"/>${rim}</g>`
   }).join('')
-  return `<svg class="tin" viewBox="0 0 400 400" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}><circle cx="200" cy="200" r="198" fill="#8f9ba2"/><circle cx="200" cy="200" r="194" fill="#dde3e6"/><circle cx="200" cy="200" r="187" fill="#b4bfc5"/>${bowls}</svg>`
+  return `<svg class="tin" viewBox="0 0 400 400" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}><circle cx="200" cy="200" r="198" fill="${edge}"/><circle cx="200" cy="200" r="194" fill="${rim}"/><circle cx="200" cy="200" r="187" fill="${base}"/>${bowls}</svg>`
 }

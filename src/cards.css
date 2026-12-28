@@ -83,6 +83,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .fav svg { display: block; margin: auto; width: 1.7rem; height: 1.7rem; }
 .fav[aria-pressed=true] svg { fill: #ff8296; stroke: #ff8296; }
 
+.recipes { padding: 0 .4rem; }
+.recipes summary { cursor: pointer; width: fit-content; }
+.recipes ul { margin: .25rem 0 0; padding-left: 1.2rem; }
+.recipes li { padding-block: .15rem; }
+
 .stepper { display: flex; justify-content: center; align-items: center; gap: 1.5rem; padding-top: 2rem; }
 .stepper[hidden], .empty[hidden] { display: none; }
 .stepper button { width: 3.25rem; height: 3.25rem; border-radius: 50%; border: 2px solid currentColor; background: none; display: grid; place-items: center; }

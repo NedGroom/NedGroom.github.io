@@ -1,8 +1,9 @@
 import './site.css'
 import './menu.js'
 import './cards.css'
-import { CARDS, KINDS, OTHER } from './cards.js'
-import { installSpices, spicesOf } from './spices.js'
+import { CARDS, KINDS } from './cards.js'
+import { RECIPES } from './recipes.js'
+import { installSpices, isOther, spicesOf } from './spices.js'
 import { front, back } from './card-view.js'
 import { load, save } from './cookie.js'
 
@@ -11,19 +12,20 @@ installSpices()
 const $ = (id) => document.getElementById(id)
 const deck = $('deck')
 const spiceNames = new Map(CARDS.map((c) => [c.id, spicesOf(c).map((s) => s.name)]))
-const others = new Map(CARDS.map((c) => [c.id, c.stages.flatMap((s) => s.items.map((i) => i.text)).filter((t) => OTHER.has(t))]))
+const others = new Map(CARDS.map((c) => [c.id, c.stages.flatMap((s) => s.items.map((i) => i.text)).filter(isOther)]))
 
 // Kept in a cookie: favourites, view, sort, which side is up, and your place.
 const saved = load()
 const state = {
-  favs: new Set((saved.favs ?? []).filter((id) => spiceNames.has(id))),
+  favs: new Set(saved.favs ?? []),
   view: ['down', 'across', 'single'].includes(saved.view) ? saved.view : 'down',
   sort: ['menu', 'az', 'few', 'many', 'favs'].includes(saved.sort) ? saved.sort : 'menu',
   side: saved.side === 'back' ? 'back' : 'front',
   at: saved.at ?? CARDS[0].id,
   // Filters start fresh on each visit so no card is hidden without you knowing.
-  kind: 'all', spice: '', text: '', onlyFavs: false,
+  kind: 'all', country: '', spice: '', text: '', onlyFavs: false,
 }
+const favCount = () => CARDS.filter((c) => state.favs.has(c.id)).length
 const turned = new Set() // cards showing the opposite of the deck's side
 
 function persist() {
@@ -34,10 +36,11 @@ function visible() {
   const q = state.text.trim().toLowerCase()
   const list = CARDS.filter((c) =>
     (state.kind === 'all' || c.kind === state.kind) &&
+    (!state.country || c.country === state.country) &&
     (!state.spice || [...spiceNames.get(c.id), ...others.get(c.id)].includes(state.spice)) &&
     (!state.onlyFavs || state.favs.has(c.id)) &&
     (!q || `${c.name} ${c.sub ?? ''}`.toLowerCase().includes(q)))
-  const count = (c) => spiceNames.get(c.id).length
+  const count = (c) => new Set([...spiceNames.get(c.id), ...others.get(c.id)]).size
   const sorts = {
     az: (a, b) => a.name.localeCompare(b.name),
     few: (a, b) => count(a) - count(b),
@@ -55,7 +58,8 @@ const cards = new Map(CARDS.map((c) => {
   el.dataset.id = c.id
   el.innerHTML = `<div class="card">${front(c)}${back(c)}</div>
     <div class="actions"><button class="turn" type="button"></button>
-    <button class="fav" type="button" aria-label="Favourite ${c.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3 15 3 8.8A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 9 2.2C21 15 12 20.5 12 20.5Z"/></svg></button></div>`
+    <button class="fav" type="button" aria-label="Favourite ${c.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3 15 3 8.8A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 9 2.2C21 15 12 20.5 12 20.5Z"/></svg></button></div>
+    <details class="recipes"><summary>Recipes</summary><ul>${RECIPES[c.id].map(([n, url]) => `<li><a href="${url}" target="_blank" rel="noopener">${n}</a></li>`).join('')}</ul></details>`
   return [c.id, el]
 }))
 
@@ -82,16 +86,17 @@ function render() {
   $('stepper').hidden = !single || !shown.length
   $('position').textContent = `${shown.findIndex((c) => c.id === state.at) + 1} of ${shown.length}`
   $('empty').hidden = shown.length > 0
-  $('empty-text').textContent = state.onlyFavs && !state.favs.size
+  $('empty-text').textContent = state.onlyFavs && !favCount()
     ? 'You have no favourites yet. Show all the cards, then press the heart under any you like.'
     : 'No cards match these filters.'
-  $('fav-count').textContent = state.favs.size
-  $('fav-word').textContent = state.favs.size === 1 ? 'favourite' : 'favourites'
+  $('fav-count').textContent = favCount()
+  $('fav-word').textContent = favCount() === 1 ? 'favourite' : 'favourites'
   $('showing').textContent = shown.length === CARDS.length ? `All ${CARDS.length} cards` : `${shown.length} of ${CARDS.length} cards`
 
   for (const r of document.querySelectorAll('[name=view],[name=side],[name=kind]')) r.checked = state[r.name] === r.value
   $('sort').value = state.sort
   $('spice').value = state.spice
+  $('country').value = state.country
   $('only-favs').setAttribute('aria-pressed', state.onlyFavs)
   persist()
 }
@@ -111,6 +116,8 @@ function turn(id) {
 // Controls
 $('kinds').insertAdjacentHTML('beforeend', [['all', 'All'], ...Object.entries(KINDS)]
   .map(([v, l]) => `<label><input type="radio" name="kind" value="${v}"><span>${l}</span></label>`).join(''))
+$('country').insertAdjacentHTML('beforeend', [...new Set(CARDS.map((c) => c.country))].sort()
+  .map((n) => `<option>${n}</option>`).join(''))
 const options = (label, map) => `<optgroup label="${label}">${[...new Set([...map.values()].flat())]
   .sort((a, b) => a.localeCompare(b)).map((n) => `<option>${n}</option>`).join('')}</optgroup>`
 $('spice').insertAdjacentHTML('beforeend', options('Spices', spiceNames) + options('Everything else', others))
@@ -133,10 +140,11 @@ document.addEventListener('change', (e) => {
 })
 $('sort').addEventListener('change', (e) => { state.sort = e.target.value; render() })
 $('spice').addEventListener('change', (e) => { state.spice = e.target.value; render() })
+$('country').addEventListener('change', (e) => { state.country = e.target.value; render() })
 $('text').addEventListener('input', (e) => { state.text = e.target.value; render() })
 $('only-favs').addEventListener('click', () => { state.onlyFavs = !state.onlyFavs; render() })
 $('reset').addEventListener('click', () => {
-  Object.assign(state, { kind: 'all', spice: '', text: '', onlyFavs: false })
+  Object.assign(state, { kind: 'all', country: '', spice: '', text: '', onlyFavs: false })
   $('text').value = ''
   render()
 })
@@ -153,8 +161,8 @@ deck.addEventListener('click', (e) => {
     // Re-order or remove cards only when the change affects what is listed.
     if (state.onlyFavs || state.sort === 'favs') return render()
     paintCard(id)
-    $('fav-count').textContent = state.favs.size
-    $('fav-word').textContent = state.favs.size === 1 ? 'favourite' : 'favourites'
+    $('fav-count').textContent = favCount()
+    $('fav-word').textContent = favCount() === 1 ? 'favourite' : 'favourites'
     persist()
   } else if (e.target.closest('.card, .turn')) turn(id)
 })

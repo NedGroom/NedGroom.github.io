@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cheffing flashcards | Ned Groom</title>
-<meta name="description" content="Mockups of 31 flashcards showing what goes into each curry and dal, stage by stage.">
+<meta name="description" content="Flashcards showing what goes into each dish, stage by stage.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script type="module" src="/src/flashcards.js"></script>
 </head>
@@ -14,7 +14,7 @@
 <div class="deck-intro">
 <h1>Cheffing flashcards</h1>
 <p class="lead">What goes into a dish, and when. Turn a card over for the list, and press the heart to keep it as a favourite.</p>
-<div class="key"><span><i class="dot"></i>Spice</span><span><i class="dia"></i>Everything else</span><span><i class="open"></i><i class="dia open"></i>Hollow, or a dashed rim in the tin: optional</span></div>
+<div class="key"><span><i class="dot"></i>Spice</span><span><i class="dia"></i>Everything else</span><span><i class="open"></i><i class="dia open"></i>Hollow, or a dashed rim on the front: optional</span></div>
 </div>
 <div class="bar">
 <div class="row">
@@ -29,8 +29,9 @@
 </div>
 <div class="row"><fieldset id="kinds"><legend>Type</legend></fieldset></div>
 <div class="row">
+<label class="field">Country <select id="country"><option value="">all</option></select></label>
 <label class="field">Contains <select id="spice"><option value="">anything</option></select></label>
-<label class="field">Sort <select id="sort"><option value="menu">Menu order</option><option value="az">A to Z</option><option value="few">Fewest spices</option><option value="many">Most spices</option><option value="favs">Favourites first</option></select></label>
+<label class="field">Sort <select id="sort"><option value="menu">Menu order</option><option value="az">A to Z</option><option value="few">Fewest ingredients</option><option value="many">Most ingredients</option><option value="favs">Favourites first</option></select></label>
 <label class="field">Find <input id="text" type="search" placeholder="Dish name"></label>
 <span class="push" id="showing" role="status"></span>
 </div>

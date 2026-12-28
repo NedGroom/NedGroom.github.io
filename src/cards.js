@@ -7,7 +7,7 @@ export const KINDS = {
   any: 'Any base',
   meat: 'Meat',
   fish: 'Fish',
-  veg: 'Paneer and veg',
+  veg: 'Vegetarian',
   dal: 'Dal',
 }
 
@@ -19,17 +19,19 @@ export const OTHER = new Set([
   'lemon', 'vinegar', 'tamarind', 'kokum or tamarind', 'kokum or lemon', 'kudampuli',
   'sugar', 'jaggery', 'tea bag', 'kewra water',
   'chickpeas', 'kidney beans', 'toor dal', 'toor or moong dal', 'moong dal', 'red lentils',
+  'pork mince', 'pork', 'tofu', 'cornflour', 'leftover marinade', 'desiccated coconut', 'candlenuts', 'fish sauce',
   'whole black urad dal', 'soaked chana dal',
 ])
 
 const card = (id, name, kind, stages, extra) => ({
-  id, name, kind, ...extra,
+  id, name, kind, country: 'India', ...extra,
   stages: stages.map(([title, list, note]) => ({
     title, note,
     items: list.split(', ').map((t) => ({ text: t.replace(/^\?/, ''), optional: t[0] === '?' })),
   })),
 })
 
+// Never rename or reuse an id: saved favourites point to it.
 export const CARDS = [
   card('butter-chicken', 'Butter chicken', 'meat', [
     ['Marinade', 'yogurt, lemon, ginger and garlic, Kashmiri chilli powder, garam masala, ?turmeric, ?cumin powder'],
@@ -193,4 +195,24 @@ export const CARDS = [
     ['Tadka', 'ghee, coconut pieces, ?raisins, bay leaf, cumin seeds, dried red chillies, cinnamon stick, green cardamom, cloves, ?asafoetida, ginger'],
     ['Finish', 'sugar, ?cumin powder, ?Kashmiri chilli powder, ?garam masala'],
   ], { sub: 'Bengali chana dal' }),
+
+  card('char-siu', 'Char siu', 'meat', [
+    ['Marinade', 'hoisin sauce, soy sauce, Shaoxing wine, red fermented bean curd, five-spice, honey or brown sugar, garlic, ?ginger, ?white pepper, ?sesame oil, ?oyster sauce', 'overnight'],
+    ['Glaze', 'honey, ?leftover marinade', 'brush on in layers for the last part of roasting'],
+  ], { sub: 'Cantonese roast pork', country: 'China', note: 'Boil leftover marinade before brushing it on: it has touched raw pork.' }),
+  card('mapo-tofu', 'Mapo tofu', 'meat', [
+    ['Toast', 'Sichuan peppercorns', 'then grind'],
+    ['Fry', 'pork mince, ?garlic, ginger, doubanjiang, ?fermented black beans, chilli flakes'],
+    ['Simmer', 'stock, soy sauce, sugar, tofu'],
+    ['Finish', 'cornflour, spring onion, Sichuan peppercorns, ?sesame oil'],
+  ], { country: 'China' }),
+  card('kimchi-jjigae', 'Kimchi jjigae', 'meat', [
+    ['Pot', 'pork, ?onion, ?garlic, kimchi, kimchi brine'],
+    ['Simmer', 'gochugaru, ?gochujang, ?sugar, ?sesame oil, ?soy sauce, ?fish sauce, anchovy stock'],
+    ['Finish', '?tofu, spring onion'],
+  ], { sub: 'Kimchi stew', country: 'Korea', note: 'Old, sour kimchi works best.' }),
+  card('rendang', 'Beef rendang', 'meat', [
+    ['Spice paste', 'dried red chillies, shallots, garlic, ginger, galangal, lemongrass, ?turmeric, ?coriander seeds, ?cumin seeds, ?fennel seeds, ?candlenuts', 'grind, then fry until dark'],
+    ['Simmer', 'lemongrass, lime leaves, ?cinnamon stick, ?star anise, ?cloves, ?green cardamom, coconut milk, ?tamarind, sugar, ?desiccated coconut'],
+  ], { country: 'Indonesia', note: 'Finish uncovered until almost dry, so the beef browns in the coconut oil.' }),
 ]
