@@ -44,7 +44,7 @@
 .deck-intro { padding-block: 1.5rem 2rem; }
 .deck-intro h1 { font-size: clamp(2.5rem, 5.5vw, 4.5rem); }
 .deck-intro .lead { margin-top: 1rem; }
-.bar { background: #f6f8f4; color: var(--ink); border-radius: .5rem; padding: 1rem 1.25rem; display: grid; gap: .9rem; font-size: 1.0625rem; }
+.bar { background: #f6f8f4; color: var(--ink); border-radius: .5rem; padding: 1rem 1.25rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem; font-size: 1.0625rem; }
 .row { display: flex; flex-wrap: wrap; gap: .75rem 1.75rem; align-items: center; }
 .row > .push { margin-left: auto; }
 fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; min-width: 0; }
@@ -83,6 +83,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .fav svg { display: block; margin: auto; width: 1.7rem; height: 1.7rem; }
 .fav[aria-pressed=true] svg { fill: #ff8296; stroke: #ff8296; }
 
+.added { padding: 0 .4rem .3rem; }
 .recipes { padding: 0 .4rem; }
 .recipes summary { cursor: pointer; width: fit-content; }
 .recipes ul { margin: .25rem 0 0; padding-left: 1.2rem; }

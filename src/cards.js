@@ -440,4 +440,12 @@ export const CARDS = [
     ['Finish', 'holy basil', 'off the heat, until it wilts'],
     ['Serve', 'rice, ?fried egg'],
   ], { sub: 'Holy basil stir-fry', country: 'Thailand', note: 'Thai basil will do instead of holy basil. Chicken mince works too.' }),
+  card('njahi', 'Kenyan black bean stew', 'veg', [
+    ['Boil', 'black beans', 'soak overnight, then until soft'],
+    ['Fry', 'onion, garlic, ?ginger, ?peppers'],
+    ['Spice', '?cumin powder, ?coriander powder, ?turmeric, ?cayenne', 'or cumin seeds before the onion'],
+    ['Sauce', 'tomato, ?tomato paste', 'cook down to a thick paste'],
+    ['Simmer', '?coconut milk, ?stock', 'with the beans, 10 to 20 minutes'],
+    ['Finish', '?fresh coriander'],
+  ], { sub: 'Njahi', country: 'Kenya', note: 'Njahi are lablab beans; black beans work too.' }),
 ]

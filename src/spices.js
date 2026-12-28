@@ -124,6 +124,7 @@ export const PANTRY = {
   'parsley': ['#4f8b3a', 'leaf'],
   'orange and lime juice': ['#eda23a', 'sauce'],
   'holy basil': ['#4c7d3a', 'leaf'],
+  'black beans': ['#2b2530', 'ball'],
   'rice wine': ['#e6d6a4', 'sauce'],
   'sesame seeds': ['#ecdfba', 'seed'],
   'pear': ['#e6e0a0', 'chunk'],

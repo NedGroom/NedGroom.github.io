@@ -3,6 +3,7 @@ import './menu.js'
 import './cards.css'
 import { CARDS, KINDS } from './cards.js'
 import { RECIPES } from './recipes.js'
+import { addedAt } from './added.js'
 import { installSpices, isOther, spicesOf } from './spices.js'
 import { front, back } from './card-view.js'
 import { load, save } from './cookie.js'
@@ -19,7 +20,7 @@ const saved = load()
 const state = {
   favs: new Set(saved.favs ?? []),
   view: ['down', 'across', 'single'].includes(saved.view) ? saved.view : 'down',
-  sort: ['menu', 'az', 'few', 'many', 'favs'].includes(saved.sort) ? saved.sort : 'menu',
+  sort: ['menu', 'az', 'few', 'many', 'favs', 'new'].includes(saved.sort) ? saved.sort : 'menu',
   side: saved.side === 'back' ? 'back' : 'front',
   at: saved.at ?? CARDS[0].id,
   // Filters start fresh on each visit so no card is hidden without you knowing.
@@ -45,12 +46,20 @@ function visible() {
     az: (a, b) => a.name.localeCompare(b.name),
     few: (a, b) => count(a) - count(b),
     many: (a, b) => count(b) - count(a),
+    new: (a, b) => (addedAt.get(b.id) ?? Infinity) - (addedAt.get(a.id) ?? Infinity) || 0,
     favs: (a, b) => state.favs.has(b.id) - state.favs.has(a.id),
   }
   return sorts[state.sort] ? list.sort(sorts[state.sort]) : list
 }
 
 const isBack = (id) => (state.side === 'back') !== turned.has(id)
+
+// Shown in the visitor's own time zone.
+const when = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+const addedLine = (id) => {
+  const t = addedAt.get(id)
+  return t ? `<p class="added">Added <time datetime="${t.toISOString()}">${when.format(t)}</time></p>` : ''
+}
 
 const cards = new Map(CARDS.map((c) => {
   const el = document.createElement('li')
@@ -59,6 +68,7 @@ const cards = new Map(CARDS.map((c) => {
   el.innerHTML = `<div class="card">${front(c)}${back(c)}</div>
     <div class="actions"><button class="turn" type="button"></button>
     <button class="fav" type="button" aria-label="Favourite ${c.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3 15 3 8.8A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 9 2.2C21 15 12 20.5 12 20.5Z"/></svg></button></div>
+    ${addedLine(c.id)}
     <details class="recipes"><summary>Recipes</summary><ul>${RECIPES[c.id].map(([n, url]) => `<li><a href="${url}" target="_blank" rel="noopener">${n}</a></li>`).join('')}</ul></details>`
   return [c.id, el]
 }))
