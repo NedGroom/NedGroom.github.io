@@ -22,7 +22,8 @@ export const OTHER = new Set([
   'beef', 'chicken', 'fish cakes', 'boiled eggs', 'egg strips', 'cheese', 'sweet potato', 'sweet potato noodles', 'red pepper',
   'eggs', 'egg', 'rice', 'courgette', 'prawns and clams', 'apple', 'flour', 'tomato paste', 'pickled ginger',
   'noodles', 'sweetcorn', 'nori', 'bean sprouts', 'chashu pork', 'shirataki noodles', 'green beans or mangetout', 'pork belly',
-  'pork mince', 'pork', 'tofu', 'cornflour', 'leftover marinade', 'desiccated coconut', 'candlenuts', 'fish sauce',
+  'sugar or honey', 'leafy greens', 'Thai aubergines', 'bamboo shoots', 'lime zest', 'lime', 'palm sugar', 'fried shallots', 'prawns', 'prawn shells', 'rice noodles',
+  'pork mince', 'pork', 'tofu', 'cornflour', 'leftover marinade', 'desiccated coconut', 'candlenuts',
   'whole black urad dal', 'soaked chana dal',
 ])
 
@@ -297,4 +298,32 @@ export const CARDS = [
     ['Caramelise', 'sugar', 'then brown the pork in it'],
     ['Braise', 'Shaoxing wine, soy sauce, dark soy sauce, ginger, star anise, ?spring onion, ?garlic, ?bay leaf, ?cinnamon stick', '1 to 1½ hours'],
   ], { sub: 'Hong shao rou', country: 'China', note: 'Some cooks skip the caramel and add the sugar at the end.' }),
+  card('dan-dan-noodles', 'Dan dan noodles', 'meat', [
+    ['Topping', 'pork mince, preserved mustard greens, Shaoxing wine, ?ginger, ?soy sauce, ?five-spice, ?hoisin sauce, ?fermented black beans', 'fry until dry'],
+    ['Sauce', 'sesame paste, soy sauce, garlic, Sichuan peppercorns, chilli oil, sugar or honey, ?black vinegar, ?five-spice, ?stock', 'mix in the bowl, not cooked'],
+    ['Serve', 'noodles, leafy greens, spring onion, ?peanuts'],
+  ], { country: 'China', note: 'Preserved mustard greens are sold as sui mi ya cai.' }),
+  card('green-curry', 'Green curry', 'meat', [
+    ['Paste', 'green chillies, lemongrass, galangal, garlic, shallots, coriander root or stalks, shrimp paste, ?cumin seeds, ?coriander seeds, ?white pepper, ?turmeric root, ?lime zest', 'pound, then fry'],
+    ['Simmer', 'chicken, coconut milk, Thai aubergines, fish sauce, ?palm sugar, ?lime leaves, ?bamboo shoots'],
+    ['Finish', 'Thai basil, ?fresh red chillies, ?fresh coriander'],
+  ], { sub: 'Gaeng keow wan', country: 'Thailand' }),
+  card('massaman', 'Massaman curry', 'meat', [
+    ['Toast', 'cumin seeds, coriander seeds, cloves, green cardamom, cinnamon stick, nutmeg', 'then grind'],
+    ['Paste', 'shallots, garlic, lemongrass, galangal, ?dried red chillies, ?shrimp paste', 'blend with the spices, then fry'],
+    ['Simmer', 'beef, coconut milk, potato, fish sauce, tamarind, sugar, ?cinnamon stick, ?star anise, ?bay leaf'],
+    ['Finish', 'peanuts, ?fried shallots'],
+  ], { country: 'Thailand', note: 'The beef needs 1½ to 2 hours; the potatoes go in near the end.' }),
+  card('pad-thai', 'Pad thai', 'fish', [
+    ['Sauce', 'tamarind, fish sauce, palm sugar'],
+    ['Fry', 'prawns, tofu, dried shrimp, ?shallots, ?garlic, ?preserved radish'],
+    ['Add', 'rice noodles, eggs', 'with the sauce'],
+    ['Toss', 'bean sprouts, garlic chives, peanuts', 'off the heat'],
+    ['Serve', 'lime, ?chilli flakes'],
+  ], { country: 'Thailand', note: 'Soak dried noodles before frying; do not boil them.' }),
+  card('tom-yum', 'Tom yum', 'fish', [
+    ['Infuse', 'lemongrass, lime leaves, ?galangal, ?garlic, ?coriander root or stalks, ?prawn shells, ?stock'],
+    ['Simmer', 'mushrooms, prawns, ?nam prik pao, ?tomato, ?onion, ?spring onion'],
+    ['Season', 'fish sauce, lime juice, fresh red chillies, ?sugar, ?fresh coriander', 'lime juice last'],
+  ], { sub: 'Hot and sour prawn soup', country: 'Thailand', note: 'Nam prik pao is roasted chilli paste.' }),
 ]

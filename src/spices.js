@@ -47,6 +47,7 @@ export const SPICES = {
   'bay leaf': ['#7f9058', 'leaf'],
   'curry leaves': ['#3f7036', 'leaf'],
   'dried red chillies': ['#9a1f17', 'chilli'],
+  'fresh red chillies': ['#d12f1f', 'chilli'],
   'green chillies': ['#5d9b35', 'chilli'],
   'star anise': ['#7a3b1e', 'star'],
   'stone flower': ['#67645e', 'thread'],
@@ -87,6 +88,19 @@ export const PANTRY = {
   'miso': ['#b9793a', 'sauce'],
   'dark soy sauce': ['#1d0d08', 'sauce'],
   'black vinegar': ['#3b1f1c', 'sauce'],
+  'sesame paste': ['#c9a26a', 'sauce'],
+  'chilli oil': ['#a81d10', 'sauce'],
+  'preserved mustard greens': ['#6b6a2f', 'leaf'],
+  'shrimp paste': ['#7d5a56', 'chunk'],
+  'fish sauce': ['#b0702a', 'sauce'],
+  'nam prik pao': ['#7c1f14', 'sauce'],
+  'dried shrimp': ['#e39a6b', 'thread'],
+  'preserved radish': ['#c99a45', 'stick'],
+  'coriander root or stalks': ['#a9c178', 'stick'],
+  'fresh coriander': ['#5f9a3e', 'leaf'],
+  'Thai basil': ['#3f7a3c', 'leaf'],
+  'garlic chives': ['#4f8f3a', 'stick'],
+  'lime juice': ['#d3e08a', 'sauce'],
   'rice wine': ['#e6d6a4', 'sauce'],
   'sesame seeds': ['#ecdfba', 'seed'],
   'pear': ['#e6e0a0', 'chunk'],
@@ -106,6 +120,7 @@ export function canonical(text) {
   if (/hot chilli powder/.test(text)) return 'chilli powder'
   if (/green chillies/.test(text)) return 'green chillies'
   if (/^dried .*chill/.test(text)) return 'dried red chillies'
+  if (/^turmeric/.test(text)) return 'turmeric'
   if (/^cinnamon/.test(text)) return 'cinnamon'
   throw new Error(`"${text}" is not in SPICES or PANTRY (spices.js) or OTHER (cards.js)`)
 }
